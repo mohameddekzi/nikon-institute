@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '1.5.4' );
+define( 'NI_VERSION', '2.0.0' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -20,6 +20,7 @@ require_once NI_DIR . '/inc/forms.php';
 require_once NI_DIR . '/inc/admin.php';
 require_once NI_DIR . '/inc/sections.php';
 require_once NI_DIR . '/inc/mega.php';
+require_once NI_DIR . '/inc/home-v2.php';
 
 /* -------------------------------------------------------------------------
  * Setup
@@ -38,6 +39,9 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'ni-site', NI_URI . '/assets/css/site.css', array(), NI_VERSION );
 	wp_enqueue_style( 'ni-theme', NI_URI . '/assets/css/theme.css', array( 'ni-site' ), NI_VERSION );
+	if ( is_front_page() || ( is_page() && (int) get_option( 'ni_home_ar' ) === get_queried_object_id() ) ) {
+		wp_enqueue_style( 'ni-home', NI_URI . '/assets/css/home.css', array( 'ni-theme' ), NI_VERSION );
+	}
 	wp_enqueue_script( 'ni-site', NI_URI . '/assets/js/site.js', array(), NI_VERSION, true );
 } );
 

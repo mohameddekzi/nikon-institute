@@ -309,3 +309,33 @@
 		document.body.appendChild(box);
 	});
 })();
+
+/* v2.0 — Somali coast map: zones list <-> map */
+(function () {
+	var map = document.querySelector('.nh-map');
+	if (!map) return;
+	var btns = Array.prototype.slice.call(document.querySelectorAll('.nh-zone'));
+	function set(n, focusList) {
+		map.setAttribute('data-active', n);
+		btns.forEach(function (b) {
+			var on = b.getAttribute('data-zone') === String(n);
+			b.classList.toggle('is-active', on);
+			b.setAttribute('aria-expanded', on ? 'true' : 'false');
+			if (on && focusList) b.focus({ preventScroll: true });
+		});
+	}
+	btns.forEach(function (b) {
+		b.addEventListener('click', function () { set(b.getAttribute('data-zone')); });
+		b.addEventListener('mouseenter', function () { map.setAttribute('data-active', b.getAttribute('data-zone')); });
+	});
+	var list = document.querySelector('.nh-zones');
+	if (list) list.addEventListener('mouseleave', function () {
+		var a = document.querySelector('.nh-zone.is-active');
+		if (a) map.setAttribute('data-active', a.getAttribute('data-zone'));
+	});
+	map.querySelectorAll('.ni-map__badge, .ni-map__zone').forEach(function (el) {
+		el.style.cursor = 'pointer';
+		el.addEventListener('click', function () { set(el.getAttribute('data-zone')); });
+		el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(el.getAttribute('data-zone'), true); } });
+	});
+})();
