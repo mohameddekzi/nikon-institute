@@ -1608,7 +1608,7 @@ x-dc { display: none !important; }
 .ph.ph-yin-yang::before { content: ""; }
 .ph.ph-youtube-logo::before { content: ""; }
 html { scroll-behavior: smooth; }
-body { margin: 0px; background: rgb(255, 255, 255); color: rgb(19, 43, 87); font-family: "Albert Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; background: rgb(243, 231, 209); color: rgb(19, 43, 87); font-family: "Albert Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: rgb(27, 58, 120); text-decoration: none; }
 a:hover { color: rgb(42, 108, 182); }
 * { box-sizing: border-box; }

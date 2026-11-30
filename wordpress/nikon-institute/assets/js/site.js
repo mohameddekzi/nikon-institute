@@ -339,3 +339,69 @@
 		el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(el.getAttribute('data-zone'), true); } });
 	});
 })();
+
+/* v3.0 — Parallax ocean home: parallax layers, reveals, depth gauge, bubbles */
+(function () {
+	var root = document.getElementById('nh');
+	if (!root) return;
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var rtl = document.documentElement.dir === 'rtl';
+
+	// reveal
+	var rv = root.querySelectorAll('.nh-rv');
+	if ('IntersectionObserver' in window && !reduce) {
+		var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+		rv.forEach(function (el) { io.observe(el); });
+	} else rv.forEach(function (el) { el.classList.add('is-in'); });
+
+	// bubbles + marine snow
+	if (!reduce) {
+		var b = root.querySelector('.nh-bubbles'), s = root.querySelector('.nh-snow'), i, el;
+		if (b) for (i = 0; i < 26; i++) { el = document.createElement('i'); el.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (4 + Math.random() * 14).toFixed(0) + 'px;--t:' + (9 + Math.random() * 12).toFixed(1) + 's;--dl:-' + (Math.random() * 20).toFixed(1) + 's'; b.appendChild(el); }
+		if (s) for (i = 0; i < 60; i++) { el = document.createElement('i'); el.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (40 + Math.random() * 58).toFixed(1) + '%;--s:' + (1 + Math.random() * 2.5).toFixed(1) + 'px;--t:' + (10 + Math.random() * 14).toFixed(1) + 's;--dl:-' + (Math.random() * 20).toFixed(1) + 's'; s.appendChild(el); }
+	}
+
+	// counters
+	var counters = root.querySelectorAll('[data-count]');
+	if (!reduce) counters.forEach(function (c) {
+		var end = +c.getAttribute('data-count'), t0 = null;
+		c.textContent = '0';
+		function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1600), e = 1 - Math.pow(1 - p, 3); c.textContent = Math.round(end * e).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); }
+		setTimeout(function () { requestAnimationFrame(step); }, 300);
+	});
+
+	// parallax + gauge
+	var layers = Array.prototype.slice.call(root.querySelectorAll('[data-px]'));
+	var sections = Array.prototype.slice.call(root.querySelectorAll('[data-depth]'));
+	var gauge = root.querySelector('.nh-gauge'), gm = gauge && gauge.querySelector('.nh-gauge__m'), gz = gauge && gauge.querySelector('.nh-gauge__z'), gf = gauge && gauge.querySelector('.nh-gauge__fill');
+	var ocean = root.querySelector('.nh-ocean');
+	var ticking = false, scale = window.innerWidth < 760 ? 0.45 : 1;
+	function frame() {
+		ticking = false;
+		var vh = window.innerHeight;
+		if (!reduce) layers.forEach(function (el) {
+			var host = el.parentElement.getBoundingClientRect();
+			if (host.bottom < -200 || host.top > vh + 200) return;
+			var c = host.top + host.height / 2 - vh / 2;
+			var off = c * parseFloat(el.getAttribute('data-px')) * scale, lim = el.hasAttribute('data-px-free') ? 9999 : 140;
+			el.style.transform = 'translate3d(0,' + Math.max(-lim, Math.min(lim, off)).toFixed(1) + 'px,0)';
+		});
+		if (!gauge) return;
+		var cur = null, mid = vh * 0.45;
+		for (var k = 0; k < sections.length; k++) { var r = sections[k].getBoundingClientRect(); if (r.top <= mid) cur = sections[k]; }
+		var y = window.scrollY, docH = root.offsetHeight + root.offsetTop - vh;
+		gauge.classList.toggle('is-on', y > vh * 0.6 && y < docH);
+		if (cur) {
+			var d = +cur.getAttribute('data-depth');
+			gm.textContent = d.toLocaleString('en-US') + ' m';
+			gz.textContent = cur.getAttribute('data-zone-name');
+		}
+		var or = ocean ? ocean.getBoundingClientRect() : null;
+		gauge.classList.toggle('is-deep', !!(or && or.top < mid));
+		gf.style.setProperty('--p', Math.max(0, Math.min(100, (y - root.offsetTop) / Math.max(1, docH - root.offsetTop) * 100)).toFixed(1) + '%');
+	}
+	function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+	window.addEventListener('scroll', req, { passive: true });
+	window.addEventListener('resize', function () { scale = window.innerWidth < 760 ? 0.45 : 1; req(); });
+	frame();
+})();
