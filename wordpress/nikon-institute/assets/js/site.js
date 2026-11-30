@@ -405,3 +405,32 @@
 	window.addEventListener('resize', function () { scale = window.innerWidth < 760 ? 0.45 : 1; req(); });
 	frame();
 })();
+
+/* v3.1 — hero slideshow */
+(function () {
+	var hero = document.querySelector('.nh-hero');
+	if (!hero) return;
+	var slides = hero.querySelectorAll('.nh-slide'), dots = hero.querySelectorAll('.nh-dot'), place = hero.querySelector('.nh-hero__place');
+	if (slides.length < 2) return;
+	var cur = 0, timer = null, DUR = 7000, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	hero.style.setProperty('--dur', DUR / 1000 + 's');
+	function go(n) {
+		cur = (n + slides.length) % slides.length;
+		slides.forEach(function (s, i) { s.classList.toggle('is-on', i === cur); });
+		dots.forEach(function (d, i) { d.classList.toggle('is-on', i === cur); d.setAttribute('aria-selected', i === cur ? 'true' : 'false'); var b = d.querySelector('.nh-dot__bar i'); if (b) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; } });
+		if (place) {
+			place.classList.add('is-fading');
+			setTimeout(function () { var d = dots[cur]; place.querySelector('span').textContent = d.getAttribute('data-place'); place.querySelector('small').textContent = d.getAttribute('data-credit'); place.classList.remove('is-fading'); }, 400);
+		}
+		var nx = slides[(cur + 1) % slides.length].querySelector('img');
+		if (nx && nx.loading === 'lazy') nx.loading = 'eager';
+		restart();
+	}
+	function restart() { clearTimeout(timer); if (!reduce && !hero.classList.contains('is-paused')) timer = setTimeout(function () { go(cur + 1); }, DUR); }
+	dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+	var dw = hero.querySelector('.nh-dots'); if (dw) dw.addEventListener('mouseenter', function () { hero.classList.add('is-paused'); clearTimeout(timer); });
+	if (dw) dw.addEventListener('mouseleave', function () { hero.classList.remove('is-paused'); restart(); });
+	document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else restart(); });
+	var first = slides[1].querySelector('img'); if (first) first.loading = 'eager';
+	restart();
+})();

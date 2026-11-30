@@ -126,11 +126,22 @@ function ni_home_v2() {
 
 	<!-- ===================== SURFACE / HERO ===================== -->
 	<section class="nh-hero" data-depth="0" data-zone-name="<?php echo esc_attr( ni_l( 'Surface', 'السطح' ) ); ?>">
-		<div class="nh-hero__bg" data-px="-0.28"><?php echo ni_coast_tag( 'hero-lido.webp', '', false ); // phpcs:ignore ?></div>
+		<?php
+		$slides = array(
+			array( 'hero-slide-spit.webp', ni_l( 'Mangrove sand spit, Somali coast', 'لسان رملي ومانغروف، الساحل الصومالي' ), 'Photo © Cawale Koronto', ni_l( 'Ecosystems', 'النظم البيئية' ) ),
+			array( 'hero-lido.webp', ni_l( 'Lido Beach, Mogadishu', 'شاطئ ليدو، مقديشو' ), '', ni_l( 'Communities', 'المجتمعات' ) ),
+			array( 'hero-slide-sunset.webp', ni_l( 'Ports & maritime trade', 'الموانئ والتجارة البحرية' ), '', ni_l( 'Blue Economy', 'الاقتصاد الأزرق' ) ),
+		);
+		?>
+		<div class="nh-hero__bg" data-px="-0.22">
+			<?php foreach ( $slides as $i => $sl ) : ?>
+				<div class="nh-slide<?php echo 0 === $i ? ' is-on' : ''; ?>" data-i="<?php echo (int) $i; ?>"><?php echo ni_coast_tag( $sl[0], '', 0 !== $i ); // phpcs:ignore ?></div>
+			<?php endforeach; ?>
+		</div>
 		<div class="nh-hero__shade" aria-hidden="true"></div>
 		<div class="nh-hero__sun" aria-hidden="true"></div>
 		<div class="nh-hero__in" data-px="0.18">
-			<p class="nh-hero__kicker"><span></span><?php echo esc_html( ni_l( 'NIKON Institute · Somalia’s coast & ocean', 'معهد نيكون · سواحل الصومال ومحيطها' ) ); ?></p>
+			<p class="nh-hero__kicker"><?php echo esc_html( ni_l( 'NIKON Institute · Somalia’s coast & ocean', 'معهد نيكون · سواحل الصومال ومحيطها' ) ); ?></p>
 			<h1 class="nh-hero__title"><?php echo esc_html( ni_l( 'Unlocking the Potential of the Somali Coastline', 'إطلاق إمكانات الساحل الصومالي' ) ); ?></h1>
 			<p class="nh-hero__lead"><?php echo esc_html( ni_l( 'Over 3,000 km of shoreline on the Gulf of Aden and the Indian Ocean. We research it, protect it and help it build a Blue Economy for every coastal community.', 'أكثر من 3,000 كم من السواحل على خليج عدن والمحيط الهندي. نبحث فيها ونحميها ونساعدها على بناء اقتصاد أزرق لكل مجتمع ساحلي.' ) ); ?></p>
 			<div class="nh-cta-row">
@@ -144,7 +155,14 @@ function ni_home_v2() {
 			<li><strong data-count="8">8</strong><span><?php echo esc_html( ni_l( 'core programmes', 'برامج رئيسية' ) ); ?></span></li>
 			<li><strong data-count="5">5</strong><span><?php echo esc_html( ni_l( 'MARHUB divisions', 'أقسام مارهب' ) ); ?></span></li>
 		</ul>
-		<a class="nh-scroll" href="#coast" aria-label="<?php echo esc_attr( ni_l( 'Scroll down', 'مرر للأسفل' ) ); ?>"><span></span></a>
+		<div class="nh-hero__bar">
+			<p class="nh-hero__place" aria-live="polite"><i class="ph ph-map-pin" aria-hidden="true"></i><span><?php echo esc_html( $slides[0][1] ); ?></span><small><?php echo esc_html( $slides[0][2] ); ?></small></p>
+			<div class="nh-dots" role="tablist" aria-label="<?php echo esc_attr( ni_l( 'Coastline photos', 'صور الساحل' ) ); ?>">
+				<?php foreach ( $slides as $i => $sl ) : ?>
+					<button type="button" role="tab" class="nh-dot<?php echo 0 === $i ? ' is-on' : ''; ?>" data-i="<?php echo (int) $i; ?>" data-place="<?php echo esc_attr( $sl[1] ); ?>" data-credit="<?php echo esc_attr( $sl[2] ); ?>" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"><span class="nh-dot__n">0<?php echo (int) $i + 1; ?></span><span class="nh-dot__t"><?php echo esc_html( $sl[3] ); ?></span><span class="nh-dot__bar"><i></i></span></button>
+				<?php endforeach; ?>
+			</div>
+		</div>
 		<?php echo ni_waves_svg(); // phpcs:ignore ?>
 	</section>
 
