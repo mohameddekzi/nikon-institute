@@ -19,7 +19,9 @@ function ni_coast_tag( $file, $alt = '', $lazy = true ) {
 		$dims[ $file ] = $sz ? array( $sz[0], $sz[1] ) : array( 0, 0 );
 	}
 	$d = $dims[ $file ];
-	return '<img src="' . esc_url( ni_coast_img( $file ) ) . '" alt="' . esc_attr( $alt ) . '"' . ( $d[0] ? ' width="' . (int) $d[0] . '" height="' . (int) $d[1] . '"' : '' ) . ( $lazy ? ' loading="lazy" decoding="async"' : '' ) . '>';
+	$small  = preg_replace( '/\.webp$/', '-1280.webp', $file );
+	$srcset = ( $small !== $file && file_exists( NI_DIR . '/assets/img/coast/' . $small ) ) ? ' srcset="' . esc_url( ni_coast_img( $small ) ) . ' 1280w, ' . esc_url( ni_coast_img( $file ) ) . ' ' . (int) $d[0] . 'w" sizes="100vw"' : '';
+	return '<img src="' . esc_url( ni_coast_img( $file ) ) . '"' . $srcset . ' alt="' . esc_attr( $alt ) . '"' . ( $d[0] ? ' width="' . (int) $d[0] . '" height="' . (int) $d[1] . '"' : '' ) . ( $lazy ? ' loading="lazy" decoding="async"' : '' ) . '>';
 }
 
 /** The six coastal research zones (from the Institutional Profile, §9). */
@@ -133,7 +135,7 @@ function ni_home_v2() {
 			array( 'hero-slide-sunset.webp', ni_l( 'Ports & maritime trade', 'الموانئ والتجارة البحرية' ), '', ni_l( 'Blue Economy', 'الاقتصاد الأزرق' ) ),
 		);
 		?>
-		<div class="nh-hero__bg" data-px="-0.22">
+		<div class="nh-hero__bg" data-px="-0.12">
 			<?php foreach ( $slides as $i => $sl ) : ?>
 				<div class="nh-slide<?php echo 0 === $i ? ' is-on' : ''; ?>" data-i="<?php echo (int) $i; ?>"><?php echo ni_coast_tag( $sl[0], '', 0 !== $i ); // phpcs:ignore ?></div>
 			<?php endforeach; ?>

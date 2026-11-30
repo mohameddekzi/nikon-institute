@@ -59,10 +59,10 @@
 
 /* ======================= SURFACE / HERO ======================= */
 .nh-hero { position: relative; min-height: max(660px, calc(100vh - 110px)); display: flex; flex-direction: column; justify-content: center; color: #fff; overflow: hidden; isolation: isolate; background: #0E5E86; }
-.nh-hero__bg { position: absolute; inset: -16% 0 -16% 0; z-index: -3; }
+.nh-hero__bg { position: absolute; inset: -9% 0 -9% 0; z-index: -3; }
 .nh-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
 .nh-slide.is-on { opacity: 1; }
-.nh-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; transform: scale(1.12); transition: transform 9s ease-out; }
+.nh-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; transform: scale(1.06); transition: transform 9s ease-out; image-rendering: high-quality; }
 .nh-slide.is-on img { transform: scale(1.02); }
 .nh-hero__shade { position: absolute; inset: 0; z-index: -2; background:
 	linear-gradient(90deg, rgba(6, 25, 56, .78) 0%, rgba(6, 25, 56, .45) 38%, rgba(6, 25, 56, 0) 70%),
