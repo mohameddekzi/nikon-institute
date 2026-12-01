@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.2.0' );
+define( 'NI_VERSION', '3.2.1' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -49,7 +49,13 @@ add_action( 'wp_enqueue_scripts', function () {
  * Helpers
  * ---------------------------------------------------------------------- */
 function ni_asset( $path ) {
-	return NI_URI . '/assets/' . ltrim( $path, '/' );
+	$path = ltrim( $path, '/' );
+	$url  = NI_URI . '/assets/' . $path;
+	// Brand marks change with rebrands: version them so browsers drop cached logos.
+	if ( preg_match( '#^img/(nikon-|site-icon|favicon|apple-touch)#', $path ) ) {
+		$url .= '?v=' . NI_VERSION;
+	}
+	return $url;
 }
 
 function ni_json( $file ) {
