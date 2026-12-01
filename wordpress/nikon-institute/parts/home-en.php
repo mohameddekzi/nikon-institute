@@ -36,7 +36,7 @@
 <div style="padding-block: 26px 28px; font-size: 16px; font-weight: 500; color: rgb(227, 232, 240); display: flex; align-items: center; gap: 14px;"><i class="ph ph-users-three" style="font-size: 26px; color: rgb(230, 195, 106); flex: 0 0 auto;"></i>Local communities</div>
 </div>
 </div></section>
-<section data-dc-tpl="184" data-screen-label="Who we are" style="background: rgb(239, 227, 203); position: relative; overflow: hidden;">
+<section data-dc-tpl="184" data-screen-label="Who we are" style="background: rgb(247, 241, 229); position: relative; overflow: hidden;">
 <div style="position: relative; max-width: 1240px; margin: 0px auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 96px);">
 <div style="flex: 1 1 400px; min-width: 0px;">
 <div style="display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(138, 101, 22);"><span style="width: 36px; height: 2px; background: rgb(212, 164, 55); flex: 0 0 auto;"></span>Who we are</div>
@@ -67,7 +67,7 @@
 <div style="flex: 1.15 1 460px; min-width: 0px; display: flex; flex-direction: column; justify-content: center;">
 <div style="border-top: 2px solid rgb(15, 42, 85);">
 <div style="display: flex; gap: clamp(18px, 2.4vw, 28px); padding: 30px 0px; border-bottom: 1px solid rgb(230, 214, 184);">
-<div style="flex: 0 0 auto; width: 72px; height: 72px; background: rgb(239, 227, 203); border-top: 3px solid rgb(212, 164, 55); display: flex; align-items: center; justify-content: center;"><i class="ph ph-users-three" style="font-size: 34px; color: rgb(15, 42, 85);"></i></div>
+<div style="flex: 0 0 auto; width: 72px; height: 72px; background: rgb(247, 241, 229); border-top: 3px solid rgb(212, 164, 55); display: flex; align-items: center; justify-content: center;"><i class="ph ph-users-three" style="font-size: 34px; color: rgb(15, 42, 85);"></i></div>
 <div style="min-width: 0px;">
 <h3 style="font-size: 22px; font-weight: 700; margin: 0px; color: rgb(15, 42, 85);">Local communities</h3>
 <div style='font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-style: italic; font-size: 18px; color: rgb(138, 101, 22); margin-top: 2px;'>The heart of leadership</div>
@@ -75,7 +75,7 @@
 </div>
 </div>
 <div style="display: flex; gap: clamp(18px, 2.4vw, 28px); padding: 30px 0px; border-bottom: 1px solid rgb(230, 214, 184);">
-<div style="flex: 0 0 auto; width: 72px; height: 72px; background: rgb(239, 227, 203); border-top: 3px solid rgb(212, 164, 55); display: flex; align-items: center; justify-content: center;"><i class="ph ph-buildings" style="font-size: 34px; color: rgb(15, 42, 85);"></i></div>
+<div style="flex: 0 0 auto; width: 72px; height: 72px; background: rgb(247, 241, 229); border-top: 3px solid rgb(212, 164, 55); display: flex; align-items: center; justify-content: center;"><i class="ph ph-buildings" style="font-size: 34px; color: rgb(15, 42, 85);"></i></div>
 <div style="min-width: 0px;">
 <h3 style="font-size: 22px; font-weight: 700; margin: 0px; color: rgb(15, 42, 85);">Development sector</h3>
 <div style='font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-style: italic; font-size: 18px; color: rgb(138, 101, 22); margin-top: 2px;'>The engine of implementation</div>
@@ -83,7 +83,7 @@
 </div>
 </div>
 <div style="display: flex; gap: clamp(18px, 2.4vw, 28px); padding: 30px 0px; border-bottom: 1px solid rgb(230, 214, 184);">
-<div style="flex: 0 0 auto; width: 72px; height: 72px; background: rgb(239, 227, 203); border-top: 3px solid rgb(212, 164, 55); display: flex; align-items: center; justify-content: center;"><i class="ph ph-graduation-cap" style="font-size: 34px; color: rgb(15, 42, 85);"></i></div>
+<div style="flex: 0 0 auto; width: 72px; height: 72px; background: rgb(247, 241, 229); border-top: 3px solid rgb(212, 164, 55); display: flex; align-items: center; justify-content: center;"><i class="ph ph-graduation-cap" style="font-size: 34px; color: rgb(15, 42, 85);"></i></div>
 <div style="min-width: 0px;">
 <h3 style="font-size: 22px; font-weight: 700; margin: 0px; color: rgb(15, 42, 85);">Academia</h3>
 <div style='font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-style: italic; font-size: 18px; color: rgb(138, 101, 22); margin-top: 2px;'>The foundation of evidence</div>
@@ -97,14 +97,14 @@
 <div style="display: flex; align-items: center; gap: 20px;"><span style="flex: 1 1 0%; height: 1px; background: rgb(220, 199, 162);"></span><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(138, 101, 22);">The outcome</span><span style="flex: 1 1 0%; height: 1px; background: rgb(220, 199, 162);"></span></div>
 <div style='font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; color: rgb(15, 42, 85); text-align: center; margin-top: 16px; text-wrap: balance;'>What collaboration makes possible</div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px;">
-<div style="flex: 1 1 320px; min-width: 0px; display: flex; gap: 22px; background: rgb(239, 227, 203); padding: clamp(24px, 3vw, 36px);">
+<div style="flex: 1 1 320px; min-width: 0px; display: flex; gap: 22px; background: rgb(247, 241, 229); padding: clamp(24px, 3vw, 36px);">
 <div style="flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; background: rgb(15, 42, 85); display: flex; align-items: center; justify-content: center;"><i class="ph ph-scales" style="font-size: 28px; color: rgb(230, 195, 106);"></i></div>
 <div style="min-width: 0px;">
 <h3 style="font-size: 19px; font-weight: 700; margin: 0px; color: rgb(15, 42, 85);">Inclusive and equitable impact</h3>
 <p style="font-size: 16px; line-height: 1.65; color: rgb(74, 87, 112); margin: 8px 0px 0px; text-wrap: pretty;">The final goal is achieving sustainable solutions through effective, long-term partnership.</p>
 </div>
 </div>
-<div style="flex: 1 1 320px; min-width: 0px; display: flex; gap: 22px; background: rgb(239, 227, 203); padding: clamp(24px, 3vw, 36px);">
+<div style="flex: 1 1 320px; min-width: 0px; display: flex; gap: 22px; background: rgb(247, 241, 229); padding: clamp(24px, 3vw, 36px);">
 <div style="flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; background: rgb(15, 42, 85); display: flex; align-items: center; justify-content: center;"><i class="ph ph-shield-check" style="font-size: 28px; color: rgb(230, 195, 106);"></i></div>
 <div style="min-width: 0px;">
 <h3 style="font-size: 19px; font-weight: 700; margin: 0px; color: rgb(15, 42, 85);">Building resilient systems</h3>
@@ -115,16 +115,16 @@
 </div></section>
 <?php echo ni_programs_section(); // phpcs:ignore ?>
 <?php echo ni_home_news(); // phpcs:ignore ?>
-<section data-dc-tpl="319" data-screen-label="Knowledge corner" style="background: rgb(239, 227, 203);">
+<section data-dc-tpl="319" data-screen-label="Knowledge corner" style="background: rgb(247, 241, 229);">
 <div style="max-width: 1240px; margin: 0px auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 40px);">
 <div style="display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(138, 101, 22);"><span style="width: 36px; height: 2px; background: rgb(212, 164, 55); flex: 0 0 auto;"></span>Knowledge corner</div>
 <h2 style='font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.015em; margin: 18px 0px 0px; color: rgb(15, 42, 85);'>Explore our research and publications</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 1px; background: rgb(220, 199, 162); border: 1px solid rgb(220, 199, 162); margin-top: 36px;">
-<a class="scp8" href="<?php echo esc_url( ni_url( 'publications' ) ); ?>" style='flex: 1 1 180px; background: rgb(239, 227, 203); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-article" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Articles</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
-<a class="scp8" href="<?php echo esc_url( ni_url( 'briefs' ) ); ?>" style='flex: 1 1 180px; background: rgb(239, 227, 203); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-file-text" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Papers</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
-<a class="scp8" href="<?php echo esc_url( ni_url( 'resReports' ) ); ?>" style='flex: 1 1 180px; background: rgb(239, 227, 203); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-chart-bar" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Reports</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
-<a class="scp8" href="<?php echo esc_url( ni_url( 'books' ) ); ?>" style='flex: 1 1 180px; background: rgb(239, 227, 203); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-books" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Books</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
-<a class="scp8" href="<?php echo esc_url( ni_url( 'media' ) ); ?>" style='flex: 1 1 180px; background: rgb(239, 227, 203); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-images" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Gallery</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
+<a class="scp8" href="<?php echo esc_url( ni_url( 'publications' ) ); ?>" style='flex: 1 1 180px; background: rgb(247, 241, 229); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-article" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Articles</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
+<a class="scp8" href="<?php echo esc_url( ni_url( 'briefs' ) ); ?>" style='flex: 1 1 180px; background: rgb(247, 241, 229); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-file-text" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Papers</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
+<a class="scp8" href="<?php echo esc_url( ni_url( 'resReports' ) ); ?>" style='flex: 1 1 180px; background: rgb(247, 241, 229); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-chart-bar" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Reports</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
+<a class="scp8" href="<?php echo esc_url( ni_url( 'books' ) ); ?>" style='flex: 1 1 180px; background: rgb(247, 241, 229); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-books" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Books</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
+<a class="scp8" href="<?php echo esc_url( ni_url( 'media' ) ); ?>" style='flex: 1 1 180px; background: rgb(247, 241, 229); padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-size: 24px; color: rgb(15, 42, 85); transition: background 0.2s, color 0.2s;'><span style="display: flex; align-items: center; gap: 14px;"><i class="ph ph-images" style="font-size: 26px; color: rgb(212, 164, 55);"></i>Gallery</span><span style="font-size: 18px; color: rgb(212, 164, 55);">→</span></a>
 </div>
 </div></section>
 <section data-dc-tpl="345" data-screen-label="Stakeholders" style="background: rgb(255, 255, 255);">

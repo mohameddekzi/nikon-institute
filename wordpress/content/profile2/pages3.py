@@ -2,6 +2,7 @@
 Placeholders: {{asset:..}} theme asset, {{link:key}} page url, {{media:name}} uploaded image url.
 Mode per page: 'replace' (whole content), 'prepend' (before board grid on govern), 'append', 'keep_tail' (keep shortcodes)."""
 import json, html
+import sys; sys.path.insert(0,'/home/claude/upd'); from org import org
 src = open('/home/claude/wp-build/about_v3.py').read().split('P = {}')[0]
 exec(src)
 
@@ -55,7 +56,7 @@ def page(key, mode, en, ar): P[key] = {'mode': mode, 'en': en, 'ar': ar}
 # ===================================================================== GOVERNANCE
 gov_en = (
   lead('NIKON Institute operates on a tiered governance and management framework that separates strategic oversight from day-to-day execution, while integrating specialized marine research through NIKON MARHUB.')
-  + fig('organigram', 'NIKON Institute organigram', 'np-figure--wide')
+  + org('en')
   + sec(head('16.1 The structure', 'Four levels, one institution'),
       structure([
         ('A', 'Governance & Executive Leadership', 'The Board of Directors is the highest governance and oversight body: six members chaired by Dr. Mohamud A. Afrah, with Mr. Ahmed Noor Mohamed Abdi, Mr. Gulid Ibrahim Yusuf, Dr. Adam Shidane Guled, Dr. Abdirashid Adle and Mr. Bashir Mohamed Sheikh. The Executive Director serves as Chief Executive Officer, reports to the Board and manages operations, directorates, cross-cutting functions and NIKON MARHUB.', []),
@@ -85,7 +86,7 @@ gov_en = (
 )
 gov_ar = (
   lead('يعمل معهد نيكون وفق إطار متدرّج للحوكمة والإدارة يفصل الإشراف الاستراتيجي عن التنفيذ اليومي، ويدمج البحوث البحرية المتخصصة من خلال مركز نيكون مارهب.')
-  + fig('organigram', 'الهيكل التنظيمي لمعهد نيكون', 'np-figure--wide')
+  + org('ar')
   + sec(head('16.1 الهيكل', 'أربعة مستويات في مؤسسة واحدة'),
       structure([
         ('أ', 'الحوكمة والقيادة التنفيذية', 'مجلس الإدارة هو أعلى هيئة للحوكمة والإشراف، ويتألف من ستة أعضاء برئاسة الدكتور محمود عبد الله عفرح، مع السيد أحمد نور محمد عبدي، والسيد غوليد إبراهيم يوسف، والدكتور آدم شيدان غوليد، والدكتور عبد الرشيد عدلي، والسيد بشير محمد شيخ. ويشغل المدير التنفيذي منصب الرئيس التنفيذي، ويرفع تقاريره إلى المجلس ويدير العمليات والمديريات والوظائف المشتركة ومركز مارهب.', []),

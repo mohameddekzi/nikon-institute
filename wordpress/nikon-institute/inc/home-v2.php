@@ -144,7 +144,7 @@ function ni_home_v2() {
 		<div class="nh-hero__sun" aria-hidden="true"></div>
 		<div class="nh-hero__in" data-px="0.18">
 			<p class="nh-hero__kicker"><?php echo esc_html( ni_l( 'NIKON Institute · Somalia’s coast & ocean', 'معهد نيكون · سواحل الصومال ومحيطها' ) ); ?></p>
-			<h1 class="nh-hero__title"><?php echo esc_html( ni_l( 'Unlocking the Potential of the Somali Coastline', 'إطلاق إمكانات الساحل الصومالي' ) ); ?></h1>
+			<h1 class="nh-hero__title"><?php echo esc_html( ni_l( 'Unlocking the Potential of the', 'إطلاق إمكانات' ) ); ?> <span class="nh-hand"><?php echo esc_html( ni_l( 'Somali Coastline', 'الساحل الصومالي' ) ); ?></span></h1>
 			<p class="nh-hero__lead"><?php echo esc_html( ni_l( 'Over 3,000 km of shoreline on the Gulf of Aden and the Indian Ocean. We research it, protect it and help it build a Blue Economy for every coastal community.', 'أكثر من 3,000 كم من السواحل على خليج عدن والمحيط الهندي. نبحث فيها ونحميها ونساعدها على بناء اقتصاد أزرق لكل مجتمع ساحلي.' ) ); ?></p>
 			<div class="nh-cta-row">
 				<a class="nh-btn nh-btn--sand" href="#coast"><?php echo esc_html( ni_l( 'Explore the coastline', 'استكشف الساحل' ) ); ?> <i class="ph ph-waves" aria-hidden="true"></i></a>

@@ -18,7 +18,7 @@ html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before, 
 }
 x-dc { display: none !important; }
 .scp0:hover { color: rgb(230, 195, 106) !important; }
-.scp1:hover { background: rgb(239, 227, 203) !important; color: rgb(138, 101, 22) !important; }
+.scp1:hover { background: rgb(247, 241, 229) !important; color: rgb(138, 101, 22) !important; }
 .scp2:hover { color: rgb(138, 101, 22) !important; }
 .scp3:hover { background: rgb(11, 33, 72) !important; color: rgb(230, 195, 106) !important; }
 .scp4:hover { background: rgb(230, 195, 106) !important; color: rgb(11, 33, 72) !important; }
@@ -1608,7 +1608,7 @@ x-dc { display: none !important; }
 .ph.ph-yin-yang::before { content: ""; }
 .ph.ph-youtube-logo::before { content: ""; }
 html { scroll-behavior: smooth; }
-body { margin: 0px; background: rgb(243, 231, 209); color: rgb(15, 42, 85); font-family: "Albert Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; background: rgb(249, 243, 232); color: rgb(15, 42, 85); font-family: "Albert Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: rgb(15, 42, 85); text-decoration: none; }
 a:hover { color: rgb(138, 101, 22); }
 * { box-sizing: border-box; }
