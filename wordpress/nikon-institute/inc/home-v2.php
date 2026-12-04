@@ -228,25 +228,25 @@ function ni_home_v2() {
 		<div class="nh-bubbles" aria-hidden="true"></div>
 		<div class="nh-snow" aria-hidden="true"></div>
 
-		<!-- dive intro -->
+		<!-- eight core programmes (replaces "The ocean is our field of work" + thematic cards) -->
 		<section class="nh-dive" data-depth="5" data-zone-name="<?php echo esc_attr( ni_l( 'Shallows', 'المياه الضحلة' ) ); ?>">
 			<div class="nh-dive__in nh-rv">
-				<span class="nh-eyebrow nh-eyebrow--light"><?php echo esc_html( ni_l( 'Below the surface', 'تحت السطح' ) ); ?></span>
-				<h2 class="nh-h2 nh-h2--light nh-h2--xl"><?php echo esc_html( ni_l( 'The ocean is our field of work', 'المحيط هو ميدان عملنا' ) ); ?></h2>
-				<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'Fisheries, reefs, ports, mangroves, trade routes and the communities that live from the sea: dive through the six thematic areas that organise our research.', 'المصايد والشعاب والموانئ وأشجار المانغروف وطرق التجارة والمجتمعات التي تعيش من البحر: تعمّق في المجالات الموضوعية الستة التي تنظّم أبحاثنا.' ) ); ?></p>
+				<span class="nh-eyebrow nh-eyebrow--light"><?php echo esc_html( ni_l( 'What we do', 'ماذا نفعل' ) ); ?></span>
+				<h2 class="nh-h2 nh-h2--light nh-h2--xl"><?php echo esc_html( ni_l( 'Eight core programmes', 'ثمانية برامج أساسية' ) ); ?></h2>
+				<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'Eight interconnected programmes turn our vision into research, training, policy, partnerships and investment along Somalia’s coastline.', 'ثمانية برامج مترابطة تحوّل رؤيتنا إلى بحث وتدريب وسياسات وشراكات واستثمار على امتداد الساحل الصومالي.' ) ); ?></p>
 			</div>
 		</section>
 
-		<!-- thematic areas -->
-		<section class="nh-themes" data-depth="10" data-zone-name="<?php echo esc_attr( ni_l( 'Reef', 'الشعاب' ) ); ?>">
+		<section class="nh-themes nh-themes--progs" data-depth="10" data-zone-name="<?php echo esc_attr( ni_l( 'Reef', 'الشعاب' ) ); ?>">
 			<div class="nh-themes__grid">
-				<?php foreach ( $themes as $i => $t ) : ?>
-					<article class="nh-theme nh-rv" style="--d:<?php echo (int) ( $i % 3 ) * 90; ?>ms">
-						<div class="nh-theme__img"><div data-px="-0.08"><?php echo ni_coast_tag( $t[0] ); // phpcs:ignore ?></div></div>
-						<div class="nh-theme__body"><span class="nh-theme__icon"><i class="ph <?php echo esc_attr( $t[1] ); ?>" aria-hidden="true"></i></span><span class="nh-theme__n">0<?php echo (int) $i + 1; ?></span><h3><?php echo esc_html( $t[2] ); ?></h3><p><?php echo esc_html( $t[3] ); ?></p></div>
-					</article>
+				<?php foreach ( ni_programs_data() as $i => $pg ) : ?>
+					<a class="nh-theme nh-rv" href="<?php echo esc_url( ni_url( $pg['key'] ) ); ?>" style="--d:<?php echo (int) ( $i % 4 ) * 80; ?>ms">
+						<div class="nh-theme__img"><div data-px="-0.08"><?php echo ni_coast_tag( $pg['img'] ); // phpcs:ignore ?></div></div>
+						<div class="nh-theme__body"><span class="nh-theme__n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><h3><?php echo esc_html( $pg['title'] ); ?></h3><p><?php echo esc_html( $pg['text'] ); ?></p><span class="nh-theme__more"><?php echo esc_html( ni_l( 'Explore', 'استكشف' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></span></div>
+					</a>
 				<?php endforeach; ?>
 			</div>
+			<div class="nh-themes__cta nh-rv"><a class="nh-btn nh-btn--sand" href="<?php echo esc_url( ni_url( 'grp_menuPrograms' ) ); ?>"><?php echo esc_html( ni_l( 'Explore the core programmes', 'استكشف البرامج الأساسية' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a></div>
 		</section>
 
 		<!-- gallery -->
@@ -272,24 +272,6 @@ function ni_home_v2() {
 				<ol class="nh-divs" role="list">
 					<?php foreach ( $divs as $i => $d ) : ?>
 						<li class="nh-div nh-rv" style="--d:<?php echo (int) $i * 80; ?>ms"><span class="nh-div__n">0<?php echo (int) $i + 1; ?></span><i class="ph <?php echo esc_attr( $d[0] ); ?>" aria-hidden="true"></i><h3><?php echo esc_html( $d[1] ); ?></h3><p><?php echo esc_html( $d[2] ); ?></p></li>
-					<?php endforeach; ?>
-				</ol>
-			</div>
-		</section>
-
-		<!-- programmes -->
-		<section class="nh-progs" data-depth="1000" data-zone-name="<?php echo esc_attr( ni_l( 'Deep sea', 'أعماق البحر' ) ); ?>">
-			<div class="nh-progs__in">
-				<div class="nh-progs__head nh-rv">
-					<span class="nh-eyebrow nh-eyebrow--light"><?php echo esc_html( ni_l( 'What we do', 'ماذا نفعل' ) ); ?></span>
-					<h2 class="nh-h2 nh-h2--light"><?php echo esc_html( ni_l( 'Eight core programmes', 'ثمانية برامج رئيسية' ) ); ?></h2>
-					<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'Each programme turns our ocean research into training, policy, partnerships and investment on the coast.', 'يحوّل كل برنامج أبحاثنا البحرية إلى تدريب وسياسات وشراكات واستثمار على الساحل.' ) ); ?></p>
-					<a class="nh-btn nh-btn--sand" href="<?php echo esc_url( ni_url( 'grp_menuPrograms' ) ); ?>"><?php echo esc_html( ni_l( 'Explore the core programmes', 'استكشف البرامج الأساسية' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
-				</div>
-				<ol class="nh-progs__list" role="list">
-					<?php foreach ( $progs as $i => $p ) : ?>
-						<?php $pk = array( 'rnd', 'economic', 'community', 'governance', 'climate', 'heritage', 'peace', 'rei' ); ?>
-						<li class="nh-prog nh-rv"><a class="nh-prog__a" href="<?php echo esc_url( ni_url( $pk[ $i ] ) ); ?>"><span class="nh-prog__n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><div><h3><?php echo esc_html( $p[0] ); ?></h3><p><?php echo esc_html( $p[1] ); ?></p></div></a></li>
 					<?php endforeach; ?>
 				</ol>
 			</div>

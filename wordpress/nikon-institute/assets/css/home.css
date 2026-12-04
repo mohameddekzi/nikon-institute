@@ -457,3 +457,21 @@
 [dir="rtl"] .nh-prog__a:hover h3::after { content: " ←"; }
 .nh-progs .nh-prog { display: block; }
 .nh-marhub__go { margin-top: 26px; }
+
+/* v3.5 — "Eight core programmes" replaces the dive intro + thematic cards; sand zone now starts at the model */
+.nh-themes--progs .nh-themes__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.nh-themes--progs .nh-theme { display: flex; flex-direction: column; color: inherit; text-decoration: none !important; }
+.nh-themes--progs .nh-theme__img { aspect-ratio: 4 / 3; }
+.nh-themes--progs .nh-theme__body { flex: 1; display: flex; flex-direction: column; padding: 22px 20px 20px; }
+.nh-themes--progs .nh-theme__n { position: static; display: block; margin-bottom: 6px; color: #E6C36A; font-size: 22px; }
+.nh-themes--progs .nh-theme h3 { font-size: 17.5px; }
+.nh-themes--progs .nh-theme p { flex: 1; font-size: 14.5px; }
+.nh-theme__more { margin-top: 14px; font-family: var(--ni-serif); font-style: italic; font-size: 15.5px; color: #E6C36A; }
+[dir="rtl"] .nh-theme__more { font-family: "Noto Naskh Arabic", serif; font-style: normal; }
+.nh-themes--progs .nh-theme:hover { transform: translateY(-6px); border-color: rgba(212, 164, 55, .6); }
+.nh-themes__cta { display: flex; justify-content: center; margin-top: clamp(30px, 4vw, 48px); }
+.nh-model { padding-top: clamp(80px, 9vw, 120px); margin-top: 80px; }
+.nh-model::before { content: ""; position: absolute; left: 0; right: 0; top: -79px; height: 80px; pointer-events: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C 180 10 360 10 540 36 S 900 74 1080 44 S 1320 8 1440 30 V80 H0Z' fill='%23D4A437' fill-opacity='.55'/%3E%3Cpath d='M0 54 C 200 22 380 22 560 44 S 920 80 1100 52 S 1330 20 1440 38 V80 H0Z' fill='%23F9F3E8'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
+@media (max-width: 1100px) { .nh-themes--progs .nh-themes__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .nh-themes--progs .nh-themes__grid { grid-template-columns: 1fr; } }
