@@ -1020,3 +1020,18 @@ body { background-color: #F9F3E8 !important; }
 	.ni-ptabs::-webkit-scrollbar { display: none; }
 	.ni-ptab { flex: 0 0 72%; scroll-snap-align: start; }
 }
+
+/* v3.6.1 — Core Programmes overview: one card per programme, focus tag, no repeated table */
+.np-pcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: clamp(32px, 4vw, 48px) 0; }
+.np-pcard { display: flex; flex-direction: column; padding: 22px 20px 20px; border-radius: 10px; background: #FFFDF9; border: 1px solid #EADFCB; border-top: 2px solid #0F2A55; text-decoration: none !important; color: inherit; transition: border-color .25s, box-shadow .25s; }
+.np-pcard:hover { border-top-color: #D4A437; box-shadow: 0 24px 50px -36px rgba(15, 42, 85, .55); }
+.np-pcard__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.np-pcard__n { font-family: var(--ni-serif); font-style: italic; font-size: 22px; color: #B8862A; }
+.np-pcard__top i { font-size: 26px; color: #0F2A55; }
+.np-pcard h3 { margin: 0 0 8px; font-size: 17.5px; font-weight: 800; line-height: 1.3; color: #0F2A55; }
+.np-pcard p { flex: 1; margin: 0 0 14px; font-size: 14.5px; line-height: 1.6; color: var(--slate, #4A5B78); }
+.np-pcard__f { align-self: flex-start; margin-bottom: 12px; padding: 4px 10px; border-radius: 4px; background: rgba(0, 133, 201, .08); color: #0F2A55; font-size: 12.5px; font-weight: 700; }
+.np-pcard__more { font-family: var(--ni-serif); font-style: italic; font-size: 15.5px; color: #8A6516; }
+[dir="rtl"] .np-pcard__n, [dir="rtl"] .np-pcard__more { font-family: "Noto Naskh Arabic", serif; font-style: normal; }
+@media (max-width: 1000px) { .np-pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .np-pcards { grid-template-columns: 1fr; } }
