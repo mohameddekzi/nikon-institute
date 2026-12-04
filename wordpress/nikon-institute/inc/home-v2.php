@@ -266,7 +266,7 @@ function ni_home_v2() {
 					<span class="nh-eyebrow nh-eyebrow--light"><?php echo esc_html( ni_l( 'Flagship research hub', 'مركز البحث الرئيسي' ) ); ?></span>
 					<h2 class="nh-h2 nh-h2--light nh-h2--xl">NIKON MARHUB</h2>
 					<p class="nh-marhub__sub"><?php echo esc_html( ni_l( 'Marine and Maritime Research Hub', 'مركز نيكون للبحوث البحرية والملاحية' ) ); ?></p>
-					<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'A Somali-led centre of excellence that brings researchers, universities, government, development partners, businesses and coastal communities together around the sea.', 'مركز تميّز صومالي القيادة يجمع الباحثين والجامعات والحكومة وشركاء التنمية وقطاع الأعمال والمجتمعات الساحلية حول البحر.' ) ); ?></p>
+					<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'A Somali-led centre of excellence that brings researchers, universities, government, stakeholders, businesses and coastal communities together around the sea.', 'مركز تميّز صومالي القيادة يجمع الباحثين والجامعات والحكومة وأصحاب المصلحة وقطاع الأعمال والمجتمعات الساحلية حول البحر.' ) ); ?></p>
 					<a class="nh-btn nh-btn--sand nh-marhub__go" href="<?php echo esc_url( ni_url( 'marhub' ) ); ?>"><?php echo esc_html( ni_l( 'Discover NIKON MARHUB', 'اكتشف مركز نيكون مارهب' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
 				</div>
 				<ol class="nh-divs" role="list">
@@ -314,7 +314,7 @@ function ni_home_v2() {
 			<div class="nh-cta__in nh-rv">
 				<img class="nh-cta__mark" src="<?php echo esc_url( ni_asset( 'img/nikon-mark-white.svg' ) ); ?>" alt="" aria-hidden="true">
 				<h2><?php echo esc_html( ni_l( 'Partner with us to unlock the potential of the Somali coastline', 'شاركنا لإطلاق إمكانات الساحل الصومالي' ) ); ?></h2>
-				<p><?php echo esc_html( ni_l( 'Universities, development partners, government institutions, investors and coastal communities: let’s build a sustainable Blue Economy together.', 'الجامعات وشركاء التنمية والمؤسسات الحكومية والمستثمرون والمجتمعات الساحلية: لنبنِ معًا اقتصادًا أزرق مستدامًا.' ) ); ?></p>
+				<p><?php echo esc_html( ni_l( 'Universities, stakeholders, government institutions, investors and coastal communities: let’s build a sustainable Blue Economy together.', 'الجامعات وأصحاب المصلحة والمؤسسات الحكومية والمستثمرون والمجتمعات الساحلية: لنبنِ معًا اقتصادًا أزرق مستدامًا.' ) ); ?></p>
 				<div class="nh-cta-row">
 					<a class="nh-btn nh-btn--sand" href="<?php echo esc_url( ni_url( 'strategic' ) ); ?>"><?php echo esc_html( ni_l( 'Become a partner', 'كن شريكًا' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
 					<a class="nh-btn nh-btn--glass" href="<?php echo esc_url( ni_url( 'contact' ) ); ?>"><?php echo esc_html( ni_l( 'Contact us', 'اتصل بنا' ) ); ?></a>

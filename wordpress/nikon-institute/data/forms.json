@@ -315,8 +315,8 @@
    ]
   },
   "devPartners": {
-   "en": "Development partner enquiry",
-   "ar": "استفسار شريك تنموي",
+   "en": "Stakeholder enquiry",
+   "ar": "استفسار من أصحاب المصلحة",
    "fields": [
     {
      "name": "org",

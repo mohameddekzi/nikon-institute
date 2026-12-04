@@ -1004,3 +1004,19 @@ body { background-color: #F9F3E8 !important; }
 .ni-empty strong { display: block; font-family: var(--ni-serif); font-weight: 500; font-size: 21px; color: #0F2A55; }
 [dir="rtl"] .ni-empty strong { font-family: "Noto Naskh Arabic", serif; font-weight: 600; }
 .ni-empty p { margin: 2px 0 0; font-size: 15px; color: var(--slate, #4A5B78); }
+
+/* v3.6 — numbered navigator for long sections (8 core programmes); other sections keep their tabs */
+.ni-ptabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: clamp(32px, 4vw, 52px); }
+.ni-ptab { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 72px; padding: 14px 16px 14px; background: rgba(255, 255, 255, .07); border-top: 3px solid transparent; color: #E3E8F0 !important; text-decoration: none !important; transition: background .2s, border-color .2s; }
+.ni-ptab:hover { background: rgba(255, 255, 255, .14); border-top-color: rgba(212, 164, 55, .5); }
+.ni-ptab__n { flex: none; font-family: var(--ni-serif, Newsreader, Georgia, serif); font-style: italic; font-size: 20px; line-height: 1.1; color: #E6C36A; }
+.ni-ptab__t { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.ni-ptab.is-active { background: #F9F3E8; border-top-color: #D4A437; color: #0F2A55 !important; }
+.ni-ptab.is-active .ni-ptab__n { color: #B8862A; }
+[dir="rtl"] .ni-ptab__n { font-family: "Noto Naskh Arabic", serif; font-style: normal; }
+@media (max-width: 900px) { .ni-ptabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+	.ni-ptabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+	.ni-ptabs::-webkit-scrollbar { display: none; }
+	.ni-ptab { flex: 0 0 72%; scroll-snap-align: start; }
+}

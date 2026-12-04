@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.5.0' );
+define( 'NI_VERSION', '3.6.0' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -322,6 +322,7 @@ add_action( 'parse_request', function () {
 		'knowledge/publications'                => 'publications',
 		'knowledge/studies'                     => 'papers',
 		'knowledge/knowledge-sharing'           => 'archives',
+		'partnerships/development-partners'     => 'devPartners',
 	);
 	if ( isset( $map[ $key ] ) ) {
 		$to = ni_url( $map[ $key ], $ar ? 'ar' : 'en' );
