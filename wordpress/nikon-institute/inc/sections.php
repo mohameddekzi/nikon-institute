@@ -202,9 +202,17 @@ function ni_book_pdf( $id ) {
 	return is_string( $f ) ? $f : '';
 }
 
+/** Empty state used when a listing has nothing published yet. */
+function ni_empty_state( $en, $ar ) {
+	return '<div class="ni-empty"><i class="ph ph-hourglass-medium" aria-hidden="true"></i><div><strong>' . esc_html( ni_l( 'Coming soon', 'قريبًا' ) ) . '</strong><p>' . esc_html( ni_l( $en, $ar ) ) . '</p></div></div>';
+}
+
 add_shortcode( 'ni_books', function () {
 	$books = get_posts( array( 'post_type' => 'ni_book', 'numberposts' => -1, 'post_status' => 'publish', 'orderby' => 'menu_order date', 'order' => 'DESC' ) );
 	$ar    = ni_is_rtl();
+	if ( ! $books ) {
+		return ni_empty_state( 'Our first books and long-form studies will be published here.', 'ستُنشر هنا أولى كتبنا ودراساتنا المطوّلة.' );
+	}
 	ob_start();
 	echo '<div class="ni-books">';
 	foreach ( $books as $b ) {
@@ -334,7 +342,7 @@ add_shortcode( 'ni_articles', function ( $atts ) {
 	}
 	ob_start();
 	if ( ! $posts ) {
-		echo '<p class="ni-arts__empty">' . esc_html( ni_l( 'New articles are on the way.', 'مقالات جديدة قريبًا.' ) ) . '</p>';
+		echo ni_empty_state( 'New publications and reports will appear here as they are released.', 'ستظهر هنا المنشورات والتقارير الجديدة فور صدورها.' ); // phpcs:ignore
 		return ob_get_clean();
 	}
 	echo '<div class="ni-arts">';
@@ -416,6 +424,9 @@ function ni_home_news() {
 	$ar    = ni_is_rtl();
 	$arrow = $ar ? '←' : '→';
 	$news  = ni_latest_news( 3 );
+	if ( ! $news ) {
+		return '';
+	}
 	$all   = ni_url( 'newsItems' );
 	ob_start();
 	?>

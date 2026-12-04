@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.4.2' );
+define( 'NI_VERSION', '3.4.3' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -192,6 +192,9 @@ add_shortcode( 'ni_news', function ( $atts ) {
 			: array( array( 'key' => '_ni_lang', 'value' => 'en' ) ),
 	) );
 	$arrow = ni_is_rtl() ? '←' : '→';
+	if ( ! $q->have_posts() ) {
+		return ni_empty_state( 'News from NIKON Institute will be published here.', 'ستُنشر هنا أخبار معهد نيكون.' );
+	}
 	ob_start();
 	echo '<div class="ni-news-list">';
 	while ( $q->have_posts() ) {

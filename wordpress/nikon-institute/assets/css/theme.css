@@ -998,3 +998,9 @@ body { background-color: #F9F3E8 !important; }
 .np-sec--form { margin-bottom: 0; }
 @media (max-width: 1000px) { .np-months { grid-template-columns: 1fr 1fr; } .np-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .np-gallery { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .np-months, .np-pnav { grid-template-columns: 1fr; } .np-callout { grid-template-columns: 1fr; } .np-callout__icon { display: none; } }
+/* empty listings */
+.ni-empty { display: flex; gap: 16px; align-items: center; max-width: 760px; margin: 10px auto 40px; padding: 22px 26px; border-radius: 10px; background: #FFFDF9; border: 1px dashed #D9C29A; }
+.ni-empty > i { flex: none; font-size: 28px; color: #B8862A; }
+.ni-empty strong { display: block; font-family: var(--ni-serif); font-weight: 500; font-size: 21px; color: #0F2A55; }
+[dir="rtl"] .ni-empty strong { font-family: "Noto Naskh Arabic", serif; font-weight: 600; }
+.ni-empty p { margin: 2px 0 0; font-size: 15px; color: var(--slate, #4A5B78); }
