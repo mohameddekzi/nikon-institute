@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.4.1' );
+define( 'NI_VERSION', '3.4.2' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -247,7 +247,7 @@ add_action( 'template_redirect', function () {
 			exit;
 		}
 	}
-}, 1 );
+}, 0 );
 
 /*
  * Elementor Pro: this theme draws its own header and footer, so claim the
@@ -272,10 +272,10 @@ add_action( 'wp_head', function () {
 
 /**
  * 301 redirects for retired URLs (old website pages and renamed sections, Dec 2026).
- * Runs only when WordPress would otherwise return a 404.
+ * Runs early (before WordPress guesses a redirect); every mapped path is a retired URL.
  */
-add_action( 'template_redirect', function () {
-	if ( ! is_404() ) {
+add_action( 'parse_request', function () {
+	if ( is_admin() || wp_doing_ajax() ) {
 		return;
 	}
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -327,4 +327,4 @@ add_action( 'template_redirect', function () {
 			exit;
 		}
 	}
-}, 1 );
+}, 0 );
