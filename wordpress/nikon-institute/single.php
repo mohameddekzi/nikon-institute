@@ -36,7 +36,7 @@ while ( have_posts() ) :
 					<?php if ( ni_is_article() ) : ?>
 						<a href="<?php echo esc_url( ni_url( 'grp_menuKnow' ) ); ?>"><?php echo esc_html( ni_l( 'Knowledge', 'المعرفة' ) ); ?></a>
 						<span class="ni-crumbs__sep">/</span>
-						<a class="ni-crumbs__cur" href="<?php echo esc_url( ni_url( 'publications' ) ); ?>"><?php echo esc_html( ni_l( 'Publications', 'المنشورات' ) ); ?></a>
+						<a class="ni-crumbs__cur" href="<?php echo esc_url( ni_url( 'publications' ) ); ?>"><?php echo esc_html( ni_l( 'Digital Library', 'المكتبة الرقمية' ) ); ?></a>
 					<?php else : $ni_is_ev = has_category( 'events' ) && ! has_category( 'news' ); ?>
 						<a href="<?php echo esc_url( ni_url( 'grp_menuNews' ) ); ?>"><?php echo esc_html( ni_l( 'Media Center', 'المركز الإعلامي' ) ); ?></a>
 						<span class="ni-crumbs__sep">/</span>

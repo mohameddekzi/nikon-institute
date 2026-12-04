@@ -267,6 +267,7 @@ function ni_home_v2() {
 					<h2 class="nh-h2 nh-h2--light nh-h2--xl">NIKON MARHUB</h2>
 					<p class="nh-marhub__sub"><?php echo esc_html( ni_l( 'Marine and Maritime Research Hub', 'مركز نيكون للبحوث البحرية والملاحية' ) ); ?></p>
 					<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'A Somali-led centre of excellence that brings researchers, universities, government, development partners, businesses and coastal communities together around the sea.', 'مركز تميّز صومالي القيادة يجمع الباحثين والجامعات والحكومة وشركاء التنمية وقطاع الأعمال والمجتمعات الساحلية حول البحر.' ) ); ?></p>
+					<a class="nh-btn nh-btn--sand nh-marhub__go" href="<?php echo esc_url( ni_url( 'marhub' ) ); ?>"><?php echo esc_html( ni_l( 'Discover NIKON MARHUB', 'اكتشف مركز نيكون مارهب' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
 				</div>
 				<ol class="nh-divs" role="list">
 					<?php foreach ( $divs as $i => $d ) : ?>
@@ -283,11 +284,12 @@ function ni_home_v2() {
 					<span class="nh-eyebrow nh-eyebrow--light"><?php echo esc_html( ni_l( 'What we do', 'ماذا نفعل' ) ); ?></span>
 					<h2 class="nh-h2 nh-h2--light"><?php echo esc_html( ni_l( 'Eight core programmes', 'ثمانية برامج رئيسية' ) ); ?></h2>
 					<p class="nh-p nh-p--light"><?php echo esc_html( ni_l( 'Each programme turns our ocean research into training, policy, partnerships and investment on the coast.', 'يحوّل كل برنامج أبحاثنا البحرية إلى تدريب وسياسات وشراكات واستثمار على الساحل.' ) ); ?></p>
-					<a class="nh-btn nh-btn--sand" href="<?php echo esc_url( ni_url( 'grp_menuPrograms' ) ); ?>"><?php echo esc_html( ni_l( 'Explore our programs', 'استكشف برامجنا' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
+					<a class="nh-btn nh-btn--sand" href="<?php echo esc_url( ni_url( 'grp_menuPrograms' ) ); ?>"><?php echo esc_html( ni_l( 'Explore the core programmes', 'استكشف البرامج الأساسية' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
 				</div>
 				<ol class="nh-progs__list" role="list">
 					<?php foreach ( $progs as $i => $p ) : ?>
-						<li class="nh-prog nh-rv"><span class="nh-prog__n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><div><h3><?php echo esc_html( $p[0] ); ?></h3><p><?php echo esc_html( $p[1] ); ?></p></div></li>
+						<?php $pk = array( 'rnd', 'economic', 'community', 'governance', 'climate', 'heritage', 'peace', 'rei' ); ?>
+						<li class="nh-prog nh-rv"><a class="nh-prog__a" href="<?php echo esc_url( ni_url( $pk[ $i ] ) ); ?>"><span class="nh-prog__n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><div><h3><?php echo esc_html( $p[0] ); ?></h3><p><?php echo esc_html( $p[1] ); ?></p></div></a></li>
 					<?php endforeach; ?>
 				</ol>
 			</div>

@@ -776,6 +776,207 @@
      "opts": null
     }
    ]
+  },
+  "training": {
+   "en": "Register for training",
+   "ar": "التسجيل في التدريب",
+   "eyebrow": {
+    "en": "NIKON Academy 2027",
+    "ar": "أكاديمية نيكون 2027"
+   },
+   "fields": [
+    {
+     "name": "name",
+     "en": "Full name",
+     "ar": "الاسم الكامل",
+     "type": "text",
+     "req": true,
+     "full": true,
+     "opts": null
+    },
+    {
+     "name": "email",
+     "en": "Email",
+     "ar": "البريد الإلكتروني",
+     "type": "email",
+     "req": true,
+     "full": false,
+     "opts": null
+    },
+    {
+     "name": "phone",
+     "en": "Phone",
+     "ar": "الهاتف",
+     "type": "tel",
+     "req": true,
+     "full": false,
+     "opts": null
+    },
+    {
+     "name": "org",
+     "en": "Organization / institution",
+     "ar": "المنظمة / المؤسسة",
+     "type": "text",
+     "req": false,
+     "full": false,
+     "opts": null
+    },
+    {
+     "name": "position",
+     "en": "Position",
+     "ar": "المسمى الوظيفي",
+     "type": "text",
+     "req": false,
+     "full": false,
+     "opts": null
+    },
+    {
+     "name": "programme",
+     "en": "Training programme",
+     "ar": "البرنامج التدريبي",
+     "type": "select",
+     "req": true,
+     "full": true,
+     "opts": [
+      [
+       "01. Research Methodology and Scientific Writing (January)",
+       "01. منهجية البحث والكتابة العلمية (يناير)"
+      ],
+      [
+       "02. Research Proposal Development and Grant Writing (January)",
+       "02. إعداد المقترحات البحثية وكتابة المنح (يناير)"
+      ],
+      [
+       "03. Blue Economy and Sustainable Maritime Development (February)",
+       "03. الاقتصاد الأزرق والتنمية البحرية المستدامة (فبراير)"
+      ],
+      [
+       "04. Coastal Entrepreneurship and Marine Business Development (February)",
+       "04. ريادة الأعمال الساحلية وتطوير الأعمال البحرية (فبراير)"
+      ],
+      [
+       "05. Women's Leadership and Institutional Management (March)",
+       "05. قيادة المرأة والإدارة المؤسسية (مارس)"
+      ],
+      [
+       "06. Women's Entrepreneurship and Business Development (March)",
+       "06. ريادة الأعمال النسائية وتطوير الأعمال (مارس)"
+      ],
+      [
+       "07. Marine and Coastal Research Methodologies (April)",
+       "07. منهجيات البحث البحري والساحلي (أبريل)"
+      ],
+      [
+       "08. GIS, Coastal Mapping and Geospatial Data Management (April)",
+       "08. نظم المعلومات الجغرافية ورسم خرائط السواحل وإدارة البيانات المكانية (أبريل)"
+      ],
+      [
+       "09. Sustainable Fisheries Management and Aquaculture (May)",
+       "09. الإدارة المستدامة للمصايد والاستزراع المائي (مايو)"
+      ],
+      [
+       "10. Coastal Resource Management and Community Participation (May)",
+       "10. إدارة الموارد الساحلية والمشاركة المجتمعية (مايو)"
+      ],
+      [
+       "11. Good Governance, Leadership and Institutional Management (June)",
+       "11. الحكم الرشيد والقيادة والإدارة المؤسسية (يونيو)"
+      ],
+      [
+       "12. Strategic Planning, Monitoring, Evaluation and Learning (MEAL) (June)",
+       "12. التخطيط الاستراتيجي والرصد والتقييم والمساءلة والتعلّم (يونيو)"
+      ],
+      [
+       "13. Climate Change Adaptation and Coastal Resilience (July)",
+       "13. التكيّف مع تغيّر المناخ والصمود الساحلي (يوليو)"
+      ],
+      [
+       "14. Environmental Protection and Marine Ecosystem Conservation (July)",
+       "14. حماية البيئة وحفظ النظم البيئية البحرية (يوليو)"
+      ],
+      [
+       "15. Youth Employability and Professional Skills Development (August)",
+       "15. قابلية توظيف الشباب وتنمية المهارات المهنية (أغسطس)"
+      ],
+      [
+       "16. Entrepreneurship, Business Planning and Enterprise Development (August)",
+       "16. ريادة الأعمال وتخطيط الأعمال وتطوير المشاريع (أغسطس)"
+      ],
+      [
+       "17. Maritime Governance, Policy and Administration (September)",
+       "17. الحوكمة البحرية والسياسات والإدارة (سبتمبر)"
+      ],
+      [
+       "18. Regional Cooperation, Maritime Dialogue and Peacebuilding (September)",
+       "18. التعاون الإقليمي والحوار البحري وبناء السلام (سبتمبر)"
+      ],
+      [
+       "19. Institutional Capacity Assessment and Organizational Development (October)",
+       "19. تقييم القدرات المؤسسية والتطوير التنظيمي (أكتوبر)"
+      ],
+      [
+       "20. Project Cycle Management and Resource Mobilization (October)",
+       "20. إدارة دورة المشروع وتعبئة الموارد (أكتوبر)"
+      ],
+      [
+       "21. Somali Maritime History and Heritage Documentation (November)",
+       "21. توثيق التاريخ والتراث البحري الصومالي (نوفمبر)"
+      ],
+      [
+       "22. Somalia Blue Economy and Coastal Development Conference (November)",
+       "22. مؤتمر الاقتصاد الأزرق والتنمية الساحلية في الصومال (نوفمبر)"
+      ],
+      [
+       "23. Digital Innovation and Technology for Coastal Development (December)",
+       "23. الابتكار الرقمي والتكنولوجيا للتنمية الساحلية (ديسمبر)"
+      ],
+      [
+       "24. Research Evaluation, Knowledge Management and Annual Learning Forum (December)",
+       "24. تقييم البحث وإدارة المعرفة والمنتدى السنوي للتعلّم (ديسمبر)"
+      ]
+     ]
+    },
+    {
+     "name": "mode",
+     "en": "Preferred delivery",
+     "ar": "طريقة الحضور المفضلة",
+     "type": "select",
+     "req": false,
+     "full": false,
+     "opts": [
+      [
+       "Face-to-face",
+       "حضوري"
+      ],
+      [
+       "Online",
+       "عبر الإنترنت"
+      ],
+      [
+       "Hybrid",
+       "مدمج"
+      ]
+     ]
+    },
+    {
+     "name": "city",
+     "en": "City / country",
+     "ar": "المدينة / الدولة",
+     "type": "text",
+     "req": false,
+     "full": false,
+     "opts": null
+    },
+    {
+     "name": "message",
+     "en": "Anything we should know?",
+     "ar": "هل هناك ما يجب أن نعرفه؟",
+     "type": "textarea",
+     "req": false,
+     "full": true,
+     "opts": null
+    }
+   ]
   }
  },
  "ui": {

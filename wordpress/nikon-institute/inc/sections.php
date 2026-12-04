@@ -24,30 +24,30 @@ function ni_img( $id, $size = 'large' ) {
  * ---------------------------------------------------------------------- */
 function ni_programs_data() {
 	$p = array(
-		array( 'rnd', 'rnd', 4250, 'Research & Development', 'البحث والتطوير',
-			'Multidisciplinary, participatory research that turns local evidence into better policy and practice.',
-			'بحوث تشاركية متعددة التخصصات تحوّل الأدلة المحلية إلى سياسات وممارسات أفضل.' ),
-		array( 'community', 'community', 3887, 'Community Development & Resilience', 'تنمية المجتمع والصمود المحلي',
-			'Putting vulnerable and grassroots communities at the centre as architects of their own resilience.',
-			'نضع المجتمعات الهشّة والقاعدية في المركز لتكون صانعة صمودها بنفسها.' ),
-		array( 'governance', 'governance', 1803, 'Inclusive Governance & Leadership', 'الحوكمة الشاملة والقيادة',
-			'Strengthening institutions, accountability and participatory decision-making at every level.',
-			'تقوية المؤسسات والمساءلة وصنع القرار التشاركي على جميع المستويات.' ),
-		array( 'climate', 'climate', 3313, 'Climate Action & Resilience', 'العمل المناخي والقدرة على الصمود',
-			'Locally led adaptation that protects ecosystems, livelihoods and natural resources.',
-			'تكيّف بقيادة محلية يحمي النظم البيئية وسبل العيش والموارد الطبيعية.' ),
-		array( 'economic', 'economic', 3300, 'Livelihoods & Economic Empowerment', 'سبل العيش والتمكين الاقتصادي',
-			'Co-creating practical solutions that grow incomes, enterprise and decent work.',
-			'نبتكر مع المجتمعات حلولًا عملية تنمّي الدخل وريادة الأعمال والعمل اللائق.' ),
-		array( 'peace', 'peace', 3889, 'Peacebuilding & Social Cohesion', 'بناء السلام والتماسك الاجتماعي',
-			'Dialogue and collaboration that build trust, prevent conflict and bring communities together.',
-			'حوار وتعاون يبنيان الثقة ويمنعان النزاعات ويقرّبان بين المجتمعات.' ),
-		array( 'training', 'grp_menuTraining', 3298, 'Training & Capacity Building', 'التدريب وبناء القدرات',
-			'Practical training, workshops and fellowships that build skills for people and institutions.',
-			'تدريب عملي وورش عمل وزمالات تبني مهارات الأفراد والمؤسسات.' ),
-		array( 'policy', 'sharing', 4048, 'Policy Dialogue & Knowledge Sharing', 'حوار السياسات وتبادل المعرفة',
-			'Translating research into actionable recommendations that shape local, national and regional decisions.',
-			'نحوّل البحوث إلى توصيات قابلة للتنفيذ تؤثّر في القرارات المحلية والوطنية والإقليمية.' ),
+		array( 'rnd', 'rnd', 'coast-central-headland.webp', 'Coastal and Marine Research', 'البحوث الساحلية والبحرية',
+			'Scientific knowledge on Somalia’s coastline, marine ecosystems and coastal resources.',
+			'معرفة علمية بساحل الصومال ونظمه البيئية البحرية وموارده الساحلية.' ),
+		array( 'economic', 'economic', 'blue-economy-port-sunset.webp', 'Blue Economy Development', 'تنمية الاقتصاد الأزرق',
+			'Fisheries, aquaculture, investment and maritime industries that create jobs on the coast.',
+			'المصايد والاستزراع المائي والاستثمار والصناعات البحرية التي تخلق فرص العمل على الساحل.' ),
+		array( 'community', 'community', 'coast-mogadishu-shoreline-boats.webp', 'Coastal Community Development', 'تنمية المجتمعات الساحلية',
+			'Inclusive livelihoods, youth skills and women’s enterprise in coastal communities.',
+			'سبل عيش شاملة ومهارات الشباب ومشاريع النساء في المجتمعات الساحلية.' ),
+		array( 'governance', 'governance', 'coast-central-port-peninsula.webp', 'Maritime Governance', 'الحوكمة البحرية',
+			'Policy research, regulation and stronger maritime institutions.',
+			'بحوث السياسات والتنظيم ومؤسسات بحرية أقوى.' ),
+		array( 'climate', 'climate', 'coast-northeast-mountain-beach.webp', 'Climate Resilience and Environmental Sustainability', 'الصمود المناخي والاستدامة البيئية',
+			'Adaptation, ecosystem conservation and protection of the marine environment.',
+			'التكيّف وحفظ النظم البيئية وحماية البيئة البحرية.' ),
+		array( 'heritage', 'heritage', 'coast-mogadishu-old-port.webp', 'Maritime History and Heritage', 'التاريخ والتراث البحري',
+			'Somalia’s maritime past, coastal heritage and Indian Ocean connections.',
+			'الماضي البحري للصومال وتراثه الساحلي وصلاته عبر المحيط الهندي.' ),
+		array( 'peace', 'peace', 'hero-slide-sunset.webp', 'Regional Cooperation and Peacebuilding', 'التعاون الإقليمي وبناء السلام',
+			'Indian Ocean cooperation, maritime dialogue and regional integration.',
+			'التعاون في المحيط الهندي والحوار البحري والتكامل الإقليمي.' ),
+		array( 'rei', 'rei', 'knowledge-global-data-map.webp', 'Research, Education and Innovation', 'البحث والتعليم والابتكار',
+			'Applied research, professional education and innovation for human capital.',
+			'البحث التطبيقي والتعليم المهني والابتكار لتنمية رأس المال البشري.' ),
 	);
 	$out = array();
 	foreach ( $p as $row ) {
@@ -67,7 +67,7 @@ function ni_program_cards() {
 	$arrow = ni_is_rtl() ? '←' : '→';
 	$html  = '<div class="ni-pgrid">';
 	foreach ( ni_programs_data() as $i => $p ) {
-		$img   = ni_img( $p['img'], 'large' );
+		$img   = ni_coast_img( $p['img'] );
 		$html .= sprintf(
 			'<a class="ni-pcard" href="%1$s">%2$s<span class="ni-pcard__shade"></span><span class="ni-pcard__body"><span class="ni-pcard__num">%3$s</span><span class="ni-pcard__title">%4$s</span><span class="ni-pcard__text">%5$s</span><span class="ni-pcard__more">%6$s %7$s</span></span></a>',
 			esc_url( ni_url( $p['key'] ) ),

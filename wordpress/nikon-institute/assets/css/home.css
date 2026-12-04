@@ -450,3 +450,10 @@
 
 .nh .nh-hero__title { font-size: clamp(48px, 6vw, 92px); }
 .nh .nh-h2--xl { font-size: clamp(44px, 6vw, 86px); }
+/* v3.4 — linked programmes + MARHUB call to action */
+.nh-prog__a { display: flex; gap: 18px; width: 100%; color: inherit; text-decoration: none !important; }
+.nh-prog__a:hover h3 { color: #8A6516 !important; }
+.nh-prog__a:hover h3::after { content: " →"; }
+[dir="rtl"] .nh-prog__a:hover h3::after { content: " ←"; }
+.nh-progs .nh-prog { display: block; }
+.nh-marhub__go { margin-top: 26px; }
