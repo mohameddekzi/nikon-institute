@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.4.0' );
+define( 'NI_VERSION', '3.4.1' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -269,3 +269,62 @@ add_action( 'wp_head', function () {
 	echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( ni_asset( 'img/favicon-32.png' ) ) . '">' . "\n";
 	echo '<link rel="apple-touch-icon" href="' . esc_url( ni_asset( 'img/apple-touch-icon.png' ) ) . '">' . "\n";
 }, 2 );
+
+/**
+ * 301 redirects for retired URLs (old website pages and renamed sections, Dec 2026).
+ * Runs only when WordPress would otherwise return a 404.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$ar   = 0 === strpos( $path, 'ar/' );
+	$key  = $ar ? substr( $path, 3 ) : $path;
+	$map  = array(
+		'our-programs'                          => 'grp_menuPrograms',
+		'chairmans-massage1'                    => 'grp_menuAbout',
+		'our-commitment-to-sdg'                 => 'sdg',
+		'our-work-approach-and-model'           => 'approach',
+		'our-core-objectives'                   => 'objectives',
+		'about-us'                              => 'grp_menuAbout',
+		'our-thematic-areas'                    => 'thematic',
+		'nikon-institute-strategic-pillars'     => 'grp_menuAbout',
+		'knowledge-corner/historical-photos'    => 'archives',
+		'who-we-are/board-of-directors'         => 'govern',
+		'knowledge-corner/articles'             => 'publications',
+		'knowledge-corner/papers'               => 'papers',
+		'knowledge-corner/reports'              => 'resReports',
+		'knowledge-corner/books'                => 'books',
+		'knowledge-corner'                      => 'grp_menuKnow',
+		'donate-old'                            => 'donatePage',
+		'contact-us'                            => 'contact',
+		'nikon-in-the-news'                     => 'newsItems',
+		'who-we-are'                            => 'whoWeAre',
+		'the-profile'                           => 'whoWeAre',
+		'about/core-objectives'                 => 'objectives',
+		'about/strategic-pillars'               => 'grp_menuAbout',
+		'about/chairmans-message'               => 'grp_menuAbout',
+		'programs/our-programs'                 => 'grp_menuPrograms',
+		'programs/research-development'         => 'rnd',
+		'programs/community-development'        => 'community',
+		'programs/governance'                   => 'governance',
+		'programs/climate-resilience'           => 'climate',
+		'programs/economic-empowerment'         => 'economic',
+		'programs/peacebuilding'                => 'peace',
+		'training/capacity-building'            => 'conferences',
+		'training/workshops'                    => 'workshops',
+		'training/fellowships'                  => 'trainCal',
+		'training/e-learning'                   => 'grp_menuTraining',
+		'knowledge/publications'                => 'publications',
+		'knowledge/studies'                     => 'papers',
+		'knowledge/knowledge-sharing'           => 'archives',
+	);
+	if ( isset( $map[ $key ] ) ) {
+		$to = ni_url( $map[ $key ], $ar ? 'ar' : 'en' );
+		if ( $to && '#' !== $to ) {
+			wp_safe_redirect( $to, 301 );
+			exit;
+		}
+	}
+}, 1 );
