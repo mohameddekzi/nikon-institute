@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.6.1' );
+define( 'NI_VERSION', '3.6.2' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -115,6 +115,13 @@ function ni_url( $key, $lang = null ) {
 		return get_permalink( $id );
 	}
 	$map = get_option( 'ni_pages', array() );
+	// Core Programmes has no overview page any more: the section opens on its first programme.
+	if ( 'grp_menuPrograms' === $key && ! empty( $map[ $lang ]['rnd'] ) ) {
+		$ov = empty( $map[ $lang ][ $key ] ) ? 0 : (int) $map[ $lang ][ $key ];
+		if ( ! $ov || 'publish' !== get_post_status( $ov ) ) {
+			return get_permalink( $map[ $lang ]['rnd'] );
+		}
+	}
 	if ( ! empty( $map[ $lang ][ $key ] ) ) {
 		return get_permalink( $map[ $lang ][ $key ] );
 	}
@@ -323,6 +330,7 @@ add_action( 'parse_request', function () {
 		'knowledge/studies'                     => 'papers',
 		'knowledge/knowledge-sharing'           => 'archives',
 		'partnerships/development-partners'     => 'devPartners',
+		'programs'                              => 'rnd',
 	);
 	if ( isset( $map[ $key ] ) ) {
 		$to = ni_url( $map[ $key ], $ar ? 'ar' : 'en' );

@@ -246,7 +246,7 @@ function ni_home_v2() {
 					</a>
 				<?php endforeach; ?>
 			</div>
-			<div class="nh-themes__cta nh-rv"><a class="nh-btn nh-btn--sand" href="<?php echo esc_url( ni_url( 'grp_menuPrograms' ) ); ?>"><?php echo esc_html( ni_l( 'Explore the core programmes', 'استكشف البرامج الأساسية' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a></div>
+			<div class="nh-themes__cta nh-rv"><a class="nh-btn nh-btn--sand" data-ni-open-mega href="<?php echo esc_url( ni_url( 'grp_menuPrograms' ) ); ?>"><?php echo esc_html( ni_l( 'Explore the core programmes', 'استكشف البرامج الأساسية' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a></div>
 		</section>
 
 		<!-- gallery -->

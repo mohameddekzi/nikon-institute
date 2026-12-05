@@ -285,6 +285,17 @@
 		return e;
 	}).filter(Boolean);
 	veil.addEventListener('click', close);
+	// Buttons elsewhere on the page that open a header menu (e.g. "Explore the core programmes").
+	document.addEventListener('click', function (ev) {
+		var b = ev.target.closest && ev.target.closest('[data-ni-open-mega]');
+		if (!b || !desktop()) return;
+		var hit = entries.filter(function (en) { return en.a.href === b.href; })[0];
+		if (!hit) return;
+		ev.preventDefault();
+		ev.stopPropagation();
+		open(hit);
+		hit.a.focus({ preventScroll: true });
+	}, true);
 	document.addEventListener('click', function (ev) {
 		if (current && !current.panel.contains(ev.target) && !current.li.contains(ev.target)) close();
 	});

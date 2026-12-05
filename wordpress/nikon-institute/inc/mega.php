@@ -96,7 +96,7 @@ function ni_mega_menu( $location ) {
 							<?php if ( $sum ) : ?><p class="ni-mega__text"><?php echo esc_html( $sum ); ?></p><?php endif; ?>
 							<div class="ni-mega__links">
 								<a class="ni-mega__go" href="<?php echo esc_url( $k->url ); ?>"><?php echo esc_html( ni_l( 'Explore', 'استكشف' ) . ' ' . $k->title ); ?> <span><?php echo esc_html( $arrow ); ?></span></a>
-								<a class="ni-mega__ov" href="<?php echo esc_url( $t->url ); ?>"><?php echo esc_html( sprintf( ni_l( '%s overview', 'نظرة عامة: %s' ), $t->title ) ); ?> <span><?php echo esc_html( $arrow ); ?></span></a>
+								<?php if ( 'custom' !== $t->type ) : ?><a class="ni-mega__ov" href="<?php echo esc_url( $t->url ); ?>"><?php echo esc_html( sprintf( ni_l( '%s overview', 'نظرة عامة: %s' ), $t->title ) ); ?> <span><?php echo esc_html( $arrow ); ?></span></a><?php endif; ?>
 							</div>
 						</div>
 					<?php endforeach; ?>

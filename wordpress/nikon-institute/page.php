@@ -39,7 +39,7 @@ while ( have_posts() ) :
 				<a href="<?php echo esc_url( ni_url( 'home' ) ); ?>"><?php echo esc_html( ni_t( 'home' ) ); ?></a>
 				<?php if ( $ni_crumb ) : ?>
 					<span class="ni-crumbs__sep">/</span>
-					<?php if ( $ni_parent ) : ?>
+					<?php if ( $ni_parent && 'publish' === get_post_status( $ni_parent ) ) : ?>
 						<a class="ni-crumbs__cur" href="<?php echo esc_url( get_permalink( $ni_parent ) ); ?>"><?php echo esc_html( $ni_crumb ); ?></a>
 					<?php else : ?>
 						<span class="ni-crumbs__cur"><?php echo esc_html( $ni_crumb ); ?></span>
