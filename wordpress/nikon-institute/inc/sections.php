@@ -217,6 +217,9 @@ add_shortcode( 'ni_books', function () {
 	echo '<div class="ni-books">';
 	foreach ( $books as $b ) {
 		$pdf    = ni_book_pdf( $b->ID );
+		$pg_dir = get_post_meta( $b->ID, 'book_pages_dir', true );
+		$pg_n   = (int) get_post_meta( $b->ID, 'book_pages', true );
+		$pg_att = ( $pg_dir && $pg_n ) ? ' data-pages="' . esc_url( $pg_dir ) . '" data-count="' . $pg_n . '"' : '';
 		$cover  = get_the_post_thumbnail_url( $b, 'large' );
 		$author = get_post_meta( $b->ID, 'book_author', true );
 		$year   = get_post_meta( $b->ID, 'book_year', true );
@@ -224,7 +227,7 @@ add_shortcode( 'ni_books', function () {
 		$meta   = array_filter( array( $author, $year, $pages ? $pages . ' ' . ( $ar ? 'صفحة' : 'pages' ) : '' ) );
 		?>
 		<article class="ni-book">
-			<button type="button" class="ni-book__cover" <?php echo $pdf ? 'data-pdf="' . esc_url( $pdf ) . '" data-title="' . esc_attr( get_the_title( $b ) ) . '"' : 'disabled'; ?> aria-label="<?php echo esc_attr( ( $ar ? 'معاينة: ' : 'Preview: ' ) . get_the_title( $b ) ); ?>">
+			<button type="button" class="ni-book__cover" <?php echo $pdf ? 'data-pdf="' . esc_url( $pdf ) . '" data-title="' . esc_attr( get_the_title( $b ) ) . '"' . $pg_att : 'disabled'; // phpcs:ignore ?> aria-label="<?php echo esc_attr( ( $ar ? 'معاينة: ' : 'Preview: ' ) . get_the_title( $b ) ); ?>">
 				<?php if ( $cover ) : ?>
 					<img src="<?php echo esc_url( $cover ); ?>" alt="" loading="lazy">
 				<?php else : ?>
@@ -238,7 +241,7 @@ add_shortcode( 'ni_books', function () {
 				<?php if ( has_excerpt( $b ) ) : ?><p class="ni-book__text"><?php echo esc_html( get_the_excerpt( $b ) ); ?></p><?php endif; ?>
 				<div class="ni-book__actions">
 					<?php if ( $pdf ) : ?>
-						<button type="button" class="ni-book__btn" data-pdf="<?php echo esc_url( $pdf ); ?>" data-title="<?php echo esc_attr( get_the_title( $b ) ); ?>"><?php echo esc_html( $ar ? 'معاينة الكتاب' : 'Preview book' ); ?></button>
+						<button type="button" class="ni-book__btn" data-pdf="<?php echo esc_url( $pdf ); ?>" data-title="<?php echo esc_attr( get_the_title( $b ) ); ?>"<?php echo $pg_att; // phpcs:ignore ?>><?php echo esc_html( $ar ? 'معاينة الكتاب' : 'Preview book' ); ?></button>
 						<a class="ni-book__link" href="<?php echo esc_url( $pdf ); ?>" download><?php echo esc_html( $ar ? 'تحميل PDF' : 'Download PDF' ); ?></a>
 					<?php else : ?>
 						<span class="ni-book__soon"><?php echo esc_html( $ar ? 'المعاينة قريبًا' : 'Preview coming soon' ); ?></span>

@@ -112,14 +112,31 @@
 		var frame = viewer.querySelector('.ni-viewer__frame');
 		var vt = viewer.querySelector('.ni-viewer__title');
 		var vdl = viewer.querySelector('.ni-viewer__dl');
-		var close = function () { viewer.hidden = true; frame.src = 'about:blank'; document.documentElement.style.overflow = ''; };
+		var close = function () { viewer.hidden = true; frame.src = 'about:blank'; var pg = viewer.querySelector('.ni-viewer__pages'); if (pg) { pg.innerHTML = ''; } document.documentElement.style.overflow = ''; };
 		document.addEventListener('click', function (e) {
 			var b = e.target.closest('[data-pdf]');
 			if (!b) return;
 			var url = b.getAttribute('data-pdf');
-			if (window.matchMedia('(max-width: 700px)').matches) { window.open(url, '_blank', 'noopener'); return; }
+			var dir = b.getAttribute('data-pages'), count = parseInt(b.getAttribute('data-count') || '0', 10);
+			var small = window.matchMedia('(max-width: 900px)').matches;
 			vt.textContent = b.getAttribute('data-title') || '';
-			vdl.href = url; frame.src = url + '#view=FitH';
+			vdl.href = url;
+			// Phones and tablets cannot show a PDF inside a page, so show the pre-rendered pages instead.
+			var pages = viewer.querySelector('.ni-viewer__pages');
+			if (small && dir && count) {
+				if (!pages) { pages = document.createElement('div'); pages.className = 'ni-viewer__pages'; viewer.appendChild(pages); }
+				var html = '';
+				for (var i = 1; i <= count; i++) {
+					var n = (count > 9 && i < 10 ? '0' : '') + i;
+					html += '<figure class="ni-viewer__page"><img src="' + dir + '/p-' + n + '.jpg" alt="Page ' + i + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '"><figcaption>' + i + ' / ' + count + '</figcaption></figure>';
+				}
+				pages.innerHTML = html; pages.scrollTop = 0; pages.hidden = false; frame.hidden = true; frame.src = 'about:blank';
+			} else if (small) {
+				window.open(url, '_blank', 'noopener'); return;
+			} else {
+				if (pages) { pages.hidden = true; pages.innerHTML = ''; }
+				frame.hidden = false; frame.src = url + '#view=FitH';
+			}
 			viewer.hidden = false; document.documentElement.style.overflow = 'hidden';
 		});
 		viewer.querySelector('.ni-viewer__close').addEventListener('click', close);
