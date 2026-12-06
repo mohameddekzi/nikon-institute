@@ -298,7 +298,22 @@ add_action( 'wp_footer', function () {
 
 /** Is this post a long-form article (category "articles")? */
 function ni_is_article( $id = null ) {
-	return has_category( 'articles', $id ? $id : get_the_ID() );
+	return has_category( array( 'articles', 'policy-briefs', 'working-papers', 'research-reports' ), $id ? $id : get_the_ID() );
+}
+
+/** Knowledge section a publication belongs to: [ ni_pages key, EN label, AR label ]. */
+function ni_pub_section( $id = null ) {
+	$id = $id ? $id : get_the_ID();
+	if ( has_category( 'policy-briefs', $id ) ) {
+		return array( 'briefs', 'Policy Briefs', 'موجزات السياسات' );
+	}
+	if ( has_category( 'working-papers', $id ) ) {
+		return array( 'papers', 'Working Papers', 'أوراق العمل' );
+	}
+	if ( has_category( 'research-reports', $id ) ) {
+		return array( 'resReports', 'Research Reports', 'التقارير البحثية' );
+	}
+	return array( 'publications', 'Digital Library', 'المكتبة الرقمية' );
 }
 
 /** Reading-time + author initials helpers for articles. */
