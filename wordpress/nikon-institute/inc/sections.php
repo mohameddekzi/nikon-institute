@@ -410,6 +410,22 @@ function ni_article_cat_ids() {
 }
 
 /** Latest news posts (no articles) in the current language. */
+/** Posts for the current language; Arabic falls back to English items that have no Arabic translation yet. */
+function ni_lang_meta_query() {
+	if ( 'ar' !== ni_lang() ) {
+		return array( array( 'key' => '_ni_lang', 'value' => 'en' ) );
+	}
+	return array(
+		'relation' => 'OR',
+		array( 'key' => '_ni_lang', 'value' => 'ar' ),
+		array(
+			'relation' => 'AND',
+			array( 'key' => '_ni_lang', 'value' => 'en' ),
+			array( 'key' => '_ni_pair', 'compare' => 'NOT EXISTS' ),
+		),
+	);
+}
+
 function ni_latest_news( $count ) {
 	return get_posts( array(
 		'post_type'        => 'post',
@@ -417,7 +433,7 @@ function ni_latest_news( $count ) {
 		'numberposts'      => $count,
 		'category__in'     => ni_news_cat_ids(),
 		'category__not_in' => ni_article_cat_ids(),
-		'meta_query'       => array( array( 'key' => '_ni_lang', 'value' => 'ar' === ni_lang() ? 'ar' : 'en' ) ), // phpcs:ignore
+		'meta_query'       => ni_lang_meta_query(), // phpcs:ignore
 	) );
 }
 
