@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NI_VERSION', '3.7.3' );
+define( 'NI_VERSION', '3.7.4' );
 define( 'NI_DIR', get_template_directory() );
 define( 'NI_URI', get_template_directory_uri() );
 
@@ -300,7 +300,7 @@ add_action( 'parse_request', function () {
 		'nikon-institute-strategic-pillars'     => 'grp_menuAbout',
 		'knowledge-corner/historical-photos'    => 'archives',
 		'who-we-are/board-of-directors'         => 'govern',
-		'knowledge-corner/articles'             => 'publications',
+		'knowledge-corner/articles'             => 'marhub',
 		'knowledge-corner/papers'               => 'papers',
 		'knowledge-corner/reports'              => 'resReports',
 		'knowledge-corner/books'                => 'books',

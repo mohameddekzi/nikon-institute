@@ -34,10 +34,14 @@ while ( have_posts() ) :
 					<a href="<?php echo esc_url( ni_url( 'home' ) ); ?>"><?php echo esc_html( ni_t( 'home' ) ); ?></a>
 					<span class="ni-crumbs__sep">/</span>
 					<?php if ( ni_is_article() ) : ?>
+						<?php $ni_sec = ni_pub_section(); $ni_mh = ( 'marhub' === $ni_sec[0] ); ?>
+						<?php if ( $ni_mh ) : ?>
+						<a href="<?php echo esc_url( ni_url( 'marhub' ) ); ?>"><?php echo esc_html( ni_l( 'NIKON MARHUB', 'مركز نيكون مارهب' ) ); ?></a>
+						<?php else : ?>
 						<a href="<?php echo esc_url( ni_url( 'grp_menuKnow' ) ); ?>"><?php echo esc_html( ni_l( 'Knowledge', 'المعرفة' ) ); ?></a>
+						<?php endif; ?>
 						<span class="ni-crumbs__sep">/</span>
-						<?php $ni_sec = ni_pub_section(); ?>
-						<a class="ni-crumbs__cur" href="<?php echo esc_url( ni_url( $ni_sec[0] ) ); ?>"><?php echo esc_html( ni_l( $ni_sec[1], $ni_sec[2] ) ); ?></a>
+						<a class="ni-crumbs__cur" href="<?php echo esc_url( ni_url( $ni_sec[0] ) . ( $ni_mh ? '#research-articles' : '' ) ); ?>"><?php echo esc_html( ni_l( $ni_sec[1], $ni_sec[2] ) ); ?></a>
 					<?php else : $ni_is_ev = has_category( 'events' ) && ! has_category( 'news' ); ?>
 						<a href="<?php echo esc_url( ni_url( 'grp_menuNews' ) ); ?>"><?php echo esc_html( ni_l( 'Media Center', 'المركز الإعلامي' ) ); ?></a>
 						<span class="ni-crumbs__sep">/</span>
@@ -118,7 +122,7 @@ while ( have_posts() ) :
 				<div class="ni-more__head">
 					<div><div class="ni-eyebrow"><span></span><?php echo esc_html( ni_l( 'Keep reading', 'تابع القراءة' ) ); ?></div>
 					<h2 class="ni-wa-h2"><?php echo esc_html( ni_l( 'More from the Institute', 'المزيد من المعهد' ) ); ?></h2></div>
-					<?php $ni_ev2 = has_category( 'events' ) && ! has_category( 'news' ); ?><a class="ni-cta__btn" href="<?php echo esc_url( ni_url( ni_is_article() ? 'publications' : ( $ni_ev2 ? 'events' : 'newsItems' ) ) ); ?>"><?php echo esc_html( ni_is_article() ? ni_l( 'All publications', 'كل المنشورات' ) : ( $ni_ev2 ? ni_l( 'All events', 'كل الفعاليات' ) : ni_l( 'All news', 'كل الأخبار' ) ) ); ?> <?php echo esc_html( $ni_arrow ); ?></a>
+					<?php $ni_ev2 = has_category( 'events' ) && ! has_category( 'news' ); ?><a class="ni-cta__btn" href="<?php echo esc_url( ( ni_is_article() ? ni_url( ni_pub_section()[0] ) . ( 'marhub' === ni_pub_section()[0] ? '#research-articles' : '' ) : ni_url( $ni_ev2 ? 'events' : 'newsItems' ) ) ); ?>"><?php echo esc_html( ni_is_article() ? ( 'marhub' === ni_pub_section()[0] ? ni_l( 'All research articles', 'كل المقالات البحثية' ) : ni_l( 'All publications', 'كل المنشورات' ) ) : ( $ni_ev2 ? ni_l( 'All events', 'كل الفعاليات' ) : ni_l( 'All news', 'كل الأخبار' ) ) ); ?> <?php echo esc_html( $ni_arrow ); ?></a>
 				</div>
 				<div class="ni-more__grid">
 					<?php

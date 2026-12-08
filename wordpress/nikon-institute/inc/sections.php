@@ -316,7 +316,7 @@ function ni_pub_section( $id = null ) {
 	if ( has_category( 'research-reports', $id ) ) {
 		return array( 'resReports', 'Research Reports', 'التقارير البحثية' );
 	}
-	return array( 'publications', 'Digital Library', 'المكتبة الرقمية' );
+	return array( 'marhub', 'Research Articles', 'المقالات البحثية' );
 }
 
 /** Reading-time + author initials helpers for articles. */
@@ -328,7 +328,7 @@ function ni_initials( $name ) {
 	return strtoupper( mb_substr( $p[0], 0, 1 ) . ( count( $p ) > 1 ? mb_substr( end( $p ), 0, 1 ) : '' ) );
 }
 
-/** [ni_articles] — long-form articles for Knowledge › Publications. */
+/** [ni_articles] — long-form research articles, listed on NIKON MARHUB. */
 add_shortcode( 'ni_articles', function ( $atts ) {
 	$atts  = shortcode_atts( array( 'limit' => 12, 'cat' => 'articles', 'tag_en' => 'Article', 'tag_ar' => 'مقال' ), $atts );
 	$ar    = ni_is_rtl();
