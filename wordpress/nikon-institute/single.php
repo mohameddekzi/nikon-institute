@@ -10,7 +10,7 @@ while ( have_posts() ) :
 	$ni_author  = get_post_meta( $ni_id, '_ni_author', true );
 	$ni_role    = get_post_meta( $ni_id, '_ni_author_role', true );
 	$ni_words   = str_word_count( wp_strip_all_tags( get_the_content() ) );
-	$ni_minutes = max( 1, (int) round( $ni_words / 220 ) );
+	$ni_minutes = (int) get_post_meta( $ni_id, '_ni_minutes', true ) ? (int) get_post_meta( $ni_id, '_ni_minutes', true ) : max( 1, (int) round( $ni_words / 220 ) );
 	$ni_cats    = get_the_category();
 	$ni_cat     = $ni_cats ? $ni_cats[0] : null;
 	$ni_thumb   = has_post_thumbnail() ? get_the_post_thumbnail_url( $ni_id, 'large' ) : '';
@@ -93,6 +93,7 @@ while ( have_posts() ) :
 			</div></aside>
 			<article class="ni-article ni-prose">
 				<?php the_content(); ?>
+				<?php echo ni_pdf_preview( $ni_id ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<?php if ( $ni_author ) : ?>
 					<div class="ni-authorbox">
 						<span class="ni-avatar ni-avatar--lg" aria-hidden="true"><?php echo esc_html( $ni_initial ); ?></span>

@@ -321,7 +321,46 @@ function ni_pub_section( $id = null ) {
 
 /** Reading-time + author initials helpers for articles. */
 function ni_read_minutes( $id ) {
-	return max( 1, (int) round( str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $id ) ) ) / 220 ) );
+	$m = (int) get_post_meta( $id, '_ni_minutes', true );
+	return $m ? $m : max( 1, (int) round( str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $id ) ) ) / 220 ) );
+}
+
+/** PDF preview for a post that carries a full document: [ url, pages-dir url, page count ] or null. */
+function ni_post_pdf( $id ) {
+	$url = get_post_meta( $id, '_ni_pdf', true );
+	return $url ? array( $url, get_post_meta( $id, '_ni_pdf_pages_dir', true ), (int) get_post_meta( $id, '_ni_pdf_pages', true ) ) : null;
+}
+
+/** Inline document reader: PDF frame on desktop, page images on phones. */
+function ni_pdf_preview( $id ) {
+	$pdf = ni_post_pdf( $id );
+	if ( ! $pdf ) {
+		return '';
+	}
+	list( $url, $dir, $n ) = $pdf;
+	$ar  = ni_is_rtl();
+	$doc = 'ar' === get_post_meta( $id, '_ni_lang', true ) || ! $ar;
+	ob_start();
+	?>
+	<section class="ni-pdfprev" id="read-document" aria-label="<?php echo esc_attr( $ar ? 'معاينة المستند' : 'Document preview' ); ?>">
+		<div class="ni-pdfprev__bar">
+			<span class="ni-pdfprev__label"><i class="ph ph-file-pdf" aria-hidden="true"></i><span><strong><?php echo esc_html( $ar ? 'المستند الكامل' : 'Full document' ); ?></strong><?php echo esc_html( $n ? ( $ar ? sprintf( 'PDF · %d صفحات', $n ) : sprintf( 'PDF · %d pages', $n ) ) : 'PDF' ); ?></span></span>
+			<span class="ni-pdfprev__acts">
+				<a class="ni-pdfprev__btn ni-pdfprev__btn--ghost" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><i class="ph ph-arrows-out" aria-hidden="true"></i><?php echo esc_html( $ar ? 'فتح بملء الشاشة' : 'Open full screen' ); ?></a>
+				<a class="ni-pdfprev__btn" href="<?php echo esc_url( $url ); ?>" download><i class="ph ph-download-simple" aria-hidden="true"></i><?php echo esc_html( $ar ? 'تحميل PDF' : 'Download PDF' ); ?></a>
+			</span>
+		</div>
+		<div class="ni-pdfprev__frame"><iframe src="<?php echo esc_url( $url ); ?>#view=FitH&amp;navpanes=0" title="<?php echo esc_attr( get_the_title( $id ) ); ?>" loading="lazy"></iframe></div>
+		<?php if ( $dir && $n ) : ?>
+		<div class="ni-pdfprev__pages"<?php echo $doc ? '' : ' dir="ltr"'; ?>>
+			<?php for ( $i = 1; $i <= $n; $i++ ) : ?>
+				<figure><img src="<?php echo esc_url( sprintf( '%s/p-%02d.jpg', untrailingslashit( $dir ), $i ) ); ?>" alt="<?php echo esc_attr( ( $ar ? 'صفحة ' : 'Page ' ) . $i ); ?>" loading="lazy" width="909" height="1286"><figcaption><?php echo (int) $i; ?> / <?php echo (int) $n; ?></figcaption></figure>
+			<?php endfor; ?>
+		</div>
+		<?php endif; ?>
+	</section>
+	<?php
+	return ob_get_clean();
 }
 function ni_initials( $name ) {
 	$p = preg_split( '/\s+/', trim( preg_replace( '/^(Dr|Prof|Mr|Mrs|Ms|Eng)\.?\s+/i', '', $name ) ) );
@@ -377,13 +416,14 @@ add_shortcode( 'ni_articles', function ( $atts ) {
 				<span class="ni-art__tag"><?php echo esc_html( $en ? ( $ar ? $atts['tag_en'] . ' · English' : $atts['tag_en'] ) : $atts['tag_ar'] ); ?></span>
 			</span>
 			<span class="ni-art__body">
-				<span class="ni-art__meta"><?php echo esc_html( get_the_date( '', $p ) ); ?> · <?php echo esc_html( $en ? sprintf( '%d min read', $mins ) : sprintf( '%d دقائق للقراءة', $mins ) ); ?></span>
+				<?php $pdfn = ni_post_pdf( $p->ID ); ?>
+				<span class="ni-art__meta"><?php echo esc_html( get_the_date( '', $p ) ); ?> · <?php echo esc_html( $pdfn ? ( $en ? sprintf( 'PDF · %d pages', $pdfn[2] ) : sprintf( 'PDF · %d صفحات', $pdfn[2] ) ) : ( $en ? sprintf( '%d min read', $mins ) : sprintf( '%d دقائق للقراءة', $mins ) ) ); ?></span>
 				<span class="ni-art__title"><?php echo esc_html( get_the_title( $p ) ); ?></span>
 				<?php $sum = ni_post_summary( $p, 32 ); ?>
 				<?php if ( $sum ) : ?><span class="ni-art__text"><?php echo esc_html( $sum ); ?></span><?php endif; ?>
 				<span class="ni-art__foot">
 					<?php if ( $author ) : ?><span class="ni-art__by"><span class="ni-avatar ni-avatar--sm"><?php echo esc_html( ni_initials( $author ) ); ?></span><?php echo esc_html( $author ); ?></span><?php endif; ?>
-					<span class="ni-art__more"><?php echo esc_html( $en ? ( 'articles' === $atts['cat'] ? 'Read article' : 'Read report' ) : ( 'articles' === $atts['cat'] ? 'اقرأ المقال' : 'اقرأ التقرير' ) ); ?> <?php echo esc_html( $arrow ); ?></span>
+					<span class="ni-art__more"><?php echo esc_html( $pdfn ? ( $en ? 'Preview PDF' : 'معاينة PDF' ) : ( $en ? ( 'articles' === $atts['cat'] ? 'Read article' : 'Read report' ) : ( 'articles' === $atts['cat'] ? 'اقرأ المقال' : 'اقرأ التقرير' ) ) ); ?> <?php echo esc_html( $arrow ); ?></span>
 				</span>
 			</span>
 		</a>
