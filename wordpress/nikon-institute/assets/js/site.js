@@ -127,7 +127,7 @@
 				if (!pages) { pages = document.createElement('div'); pages.className = 'ni-viewer__pages'; viewer.appendChild(pages); }
 				var html = '';
 				for (var i = 1; i <= count; i++) {
-					var n = (count > 9 && i < 10 ? '0' : '') + i;
+					var n = (i < 10 ? '0' : '') + i;
 					html += '<figure class="ni-viewer__page"><img src="' + dir + '/p-' + n + '.jpg" alt="Page ' + i + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '"><figcaption>' + i + ' / ' + count + '</figcaption></figure>';
 				}
 				pages.innerHTML = html; pages.scrollTop = 0; pages.hidden = false; frame.hidden = true; frame.src = 'about:blank';
