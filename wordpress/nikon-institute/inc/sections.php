@@ -263,6 +263,19 @@ add_shortcode( 'ni_books', function () {
 		<?php
 	}
 	echo '</div>';
+	echo ni_viewer_markup(); // phpcs:ignore
+	return ob_get_clean();
+} );
+
+/** The shared PDF reader dialog, printed once per page. */
+function ni_viewer_markup() {
+	static $done = false;
+	if ( $done ) {
+		return '';
+	}
+	$done = true;
+	$ar   = ni_is_rtl();
+	ob_start();
 	?>
 	<div class="ni-viewer" hidden>
 		<div class="ni-viewer__bar">
@@ -273,6 +286,45 @@ add_shortcode( 'ni_books', function () {
 		<iframe class="ni-viewer__frame" title="PDF" src="about:blank"></iframe>
 	</div>
 	<?php
+	return ob_get_clean();
+}
+
+/** [ni_reports set="nec"] — official reports kept as PDFs, opened in the reader. Data: option ni_reports[set]. */
+add_shortcode( 'ni_reports', function ( $atts ) {
+	$atts  = shortcode_atts( array( 'set' => 'nec' ), $atts );
+	$all   = get_option( 'ni_reports', array() );
+	$items = isset( $all[ $atts['set'] ] ) ? $all[ $atts['set'] ] : array();
+	$ar    = ni_is_rtl();
+	if ( ! $items ) {
+		return ni_empty_state( 'Reports will be published here.', 'ستُنشر التقارير هنا.' );
+	}
+	ob_start();
+	echo '<div class="ni-docs">';
+	foreach ( $items as $i => $d ) {
+		$title = $d['title'];
+		$att   = 'data-pdf="' . esc_url( $d['pdf'] ) . '" data-title="' . esc_attr( $title ) . '"' . ( ! empty( $d['dir'] ) ? ' data-pages="' . esc_url( $d['dir'] ) . '" data-count="' . (int) $d['pages'] . '"' : '' );
+		$meta  = array_filter( array( $d['author'], $ar ? $d['date_ar'] : $d['date'], $d['pages'] ? $d['pages'] . ( $ar ? ' صفحة' : ' pages' ) : '' ) );
+		?>
+		<article class="ni-doc">
+			<button type="button" class="ni-doc__cover" <?php echo $att; // phpcs:ignore ?> aria-label="<?php echo esc_attr( ( $ar ? 'فتح: ' : 'Open: ' ) . $title ); ?>">
+				<img src="<?php echo esc_url( $d['cover'] ); ?>" alt="" loading="lazy" width="765" height="990">
+				<span class="ni-doc__open"><i class="ph ph-book-open-text" aria-hidden="true"></i><?php echo esc_html( $ar ? 'افتح المستند' : 'Open document' ); ?></span>
+			</button>
+			<div class="ni-doc__body"<?php echo $ar ? ' dir="rtl"' : ''; ?>>
+				<span class="ni-doc__tag"><?php echo esc_html( $ar ? ( $d['type_ar'] . ' · بالإنجليزية' ) : $d['type'] ); ?></span>
+				<h3 class="ni-doc__title" dir="ltr" lang="en"><?php echo esc_html( $title ); ?></h3>
+				<div class="ni-doc__meta" dir="ltr"><?php echo esc_html( implode( ' · ', $meta ) ); ?></div>
+				<p class="ni-doc__text"><?php echo esc_html( $ar ? $d['summary_ar'] : $d['summary'] ); ?></p>
+				<div class="ni-doc__actions">
+					<button type="button" class="ni-doc__btn" <?php echo $att; // phpcs:ignore ?>><i class="ph ph-file-pdf" aria-hidden="true"></i><?php echo esc_html( $ar ? 'افتح PDF' : 'Open PDF' ); ?></button>
+					<a class="ni-doc__link" href="<?php echo esc_url( $d['pdf'] ); ?>" download><i class="ph ph-download-simple" aria-hidden="true"></i><?php echo esc_html( $ar ? 'تحميل' : 'Download' ); ?></a>
+				</div>
+			</div>
+		</article>
+		<?php
+	}
+	echo '</div>';
+	echo ni_viewer_markup(); // phpcs:ignore
 	return ob_get_clean();
 } );
 

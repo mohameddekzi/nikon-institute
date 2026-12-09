@@ -1105,3 +1105,35 @@ body { background-color: #F9F3E8 !important; }
 [dir="rtl"] .ni-brief__points li { padding: 14px 46px 14px 16px !important; }
 [dir="rtl"] .ni-brief__points li::before { left: auto; right: 18px; }
 .ni-brief__lead { font-size: 19px; line-height: 1.75; color: #22324C; }
+
+/* 3.7.6 — official reports (NEC) as open PDF documents */
+.ni-repsec { margin: 8px 0 26px; padding: 34px 0 6px; border-top: 1px solid #EADFCB; }
+.ni-repsec__badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: #0F2A55; color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+[dir="rtl"] .ni-repsec__badge { letter-spacing: 0; }
+.ni-repsec__badge i { color: #D4A437; font-size: 17px; }
+.ni-repsec__title { margin: 16px 0 10px; font-family: Newsreader, "Noto Naskh Arabic", Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; color: #0F2A55; max-width: 980px; }
+.ni-repsec__title span { display: block; color: #8A6516; font-size: .62em; margin-bottom: 6px; letter-spacing: .02em; }
+[dir="rtl"] .ni-repsec__title { line-height: 1.4; }
+.ni-repsec__lead { max-width: 760px; font-size: 17.5px; line-height: 1.7; color: #45536B; margin: 0; }
+.ni-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; margin: 26px 0 44px; }
+.ni-doc { display: flex; flex-direction: column; background: #fff; border: 1px solid #EADFCB; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 rgba(15,42,85,.03); transition: box-shadow .2s, transform .2s; }
+.ni-doc:hover { box-shadow: 0 14px 34px -18px rgba(15,42,85,.35); transform: translateY(-2px); }
+.ni-doc__cover { position: relative; display: block; padding: 22px 22px 0; border: 0; background: linear-gradient(180deg, #F5EDDF, #FBF8F2); cursor: pointer; overflow: hidden; height: 300px; }
+.ni-doc__cover img { display: block; width: 78%; margin: 0 auto; height: auto; box-shadow: 0 10px 26px -10px rgba(15,42,85,.45), 0 0 0 1px rgba(15,42,85,.06); border-radius: 2px; background: #fff; transition: transform .3s; }
+.ni-doc:hover .ni-doc__cover img { transform: translateY(-4px); }
+.ni-doc__open { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: rgba(15,42,85,.92); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.ni-doc__cover:hover .ni-doc__open, .ni-doc__cover:focus-visible .ni-doc__open { opacity: 1; }
+.ni-doc__body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+.ni-doc__tag { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8A6516; }
+[dir="rtl"] .ni-doc__tag { letter-spacing: 0; }
+.ni-doc__title { margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 21px; line-height: 1.28; color: #0F2A55; text-align: start; }
+.ni-doc__meta { font-size: 13.5px; color: #6B7587; }
+[dir="rtl"] .ni-doc__meta { text-align: right; }
+.ni-doc__text { margin: 2px 0 6px; font-size: 15.5px; line-height: 1.6; color: #45536B; }
+.ni-doc__actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.ni-doc__btn, .ni-doc__link { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; text-decoration: none !important; }
+.ni-doc__btn { border: 0; background: #0F2A55; color: #fff; }
+.ni-doc__btn:hover { background: #18397A; }
+.ni-doc__link { color: #0F2A55 !important; box-shadow: inset 0 0 0 1px #D9C29A; }
+.ni-doc__link:hover { background: #FBF8F2; }
+@media (max-width: 600px) { .ni-doc__cover { height: 250px; } .ni-doc__open { opacity: 1; } }
