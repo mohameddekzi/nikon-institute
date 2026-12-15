@@ -220,6 +220,8 @@ function ni_home_v2() {
 
 	<div class="nh-sand nh-newswrap" data-depth="0" data-zone-name="<?php echo esc_attr( ni_l( 'Shoreline', 'الشاطئ' ) ); ?>"><?php echo ni_home_news(); // phpcs:ignore ?></div>
 
+	<div class="nh-sand nh-dayswrap" data-depth="0" data-zone-name="<?php echo esc_attr( ni_l( 'Shoreline', 'الشاطئ' ) ); ?>"><?php echo ni_days_html( 'home' ); // phpcs:ignore ?></div>
+
 	<!-- ===================== THE OCEAN (dive) ===================== -->
 	<div class="nh-ocean" id="ocean">
 		<svg class="nh-shore" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="nh-shore__foam" d="M0 0 H1440 V58 C1320 92 1180 40 1040 66 C900 92 760 46 620 70 C480 94 340 50 200 72 C120 84 50 70 0 62Z"/><path class="nh-shore__sand" d="M0 0 H1440 V40 C1320 74 1180 22 1040 48 C900 74 760 28 620 52 C480 76 340 32 200 54 C120 66 50 52 0 44Z"/></svg>

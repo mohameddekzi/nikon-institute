@@ -628,3 +628,105 @@ add_shortcode( 'ni_heritage', function () {
 	<?php
 	return ob_get_clean();
 } );
+
+/* ------------------------------------------------------------------
+ * Key international & regional days — a hand-made "desk calendar".
+ * [ni_days] on News; ni_days_html( 'home' ) on the home page.
+ * ------------------------------------------------------------------ */
+function ni_days_data() {
+	return array(
+		array( 'coast-rocky-shore-watchtower', 'June', 'يونيو', '8', '8', false, 'World Oceans Day', 'اليوم العالمي للمحيطات',
+			'A global occasion dedicated to celebrating the importance of oceans and encouraging their protection.',
+			'مناسبة عالمية للاحتفاء بأهمية المحيطات والتشجيع على حمايتها.',
+			'Promote ocean conservation, sustainable fisheries, marine biodiversity and Somalia’s blue economy potential.',
+			'تعزيز صون المحيطات والصيد المستدام والتنوع البيولوجي البحري وإمكانات الاقتصاد الأزرق في الصومال.' ),
+		array( 'coast-northeast-mountain-beach', 'July', 'يوليو', '25', '25', false, 'African Day of Seas and Oceans', 'اليوم الأفريقي للبحار والمحيطات',
+			'Celebrates Africa’s maritime resources and highlights the importance of protecting seas and oceans.',
+			'يحتفي بالموارد البحرية لأفريقيا ويُبرز أهمية حماية البحار والمحيطات.',
+			'Open discussion on maritime governance, regional cooperation, ocean-based trade and sustainable blue economy development.',
+			'فتح النقاش حول الحوكمة البحرية والتعاون الإقليمي والتجارة القائمة على المحيطات وتنمية الاقتصاد الأزرق المستدام.' ),
+		array( 'coast-bari-murcanyo', 'August', 'أغسطس', '1', '1', false, 'Marine Protected Areas Day', 'يوم المناطق البحرية المحمية',
+			'Raises awareness about the importance of protecting marine ecosystems and biodiversity.',
+			'يرفع الوعي بأهمية حماية النظم البيئية البحرية والتنوع البيولوجي.',
+			'Promote marine conservation, sustainable coastal management and the development of marine protected areas in Somalia.',
+			'تعزيز صون البيئة البحرية والإدارة الساحلية المستدامة وتطوير المناطق البحرية المحمية في الصومال.' ),
+		array( 'coast-mogadishu-lido-beach', 'September', 'سبتمبر', 'Third Saturday', 'السبت الثالث', true, 'International Coastal Cleanup Day', 'اليوم الدولي لتنظيف السواحل',
+			'Encourages individuals, communities and organisations to work together to keep beaches and coastal environments clean.',
+			'يشجّع الأفراد والمجتمعات والمؤسسات على العمل معًا للحفاظ على نظافة الشواطئ والبيئات الساحلية.',
+			'Organise community cleanups, environmental awareness campaigns and activities addressing marine pollution.',
+			'تنظيم حملات تنظيف مجتمعية وحملات توعية بيئية وأنشطة لمعالجة التلوث البحري.' ),
+		array( 'blue-economy-port-sunset', 'September', 'سبتمبر', 'Last Thursday', 'الخميس الأخير', true, 'World Maritime Day', 'اليوم البحري العالمي',
+			'Highlights the importance of safe, secure and environmentally responsible maritime transport.',
+			'يُبرز أهمية النقل البحري الآمن والمأمون والمسؤول بيئيًا.',
+			'Raise discussion on maritime safety, port development, shipping, maritime security and protection of the marine environment.',
+			'إثارة النقاش حول السلامة البحرية وتطوير الموانئ والشحن والأمن البحري وحماية البيئة البحرية.' ),
+		array( 'coast-mogadishu-shoreline-boats', 'September', 'سبتمبر', 'Dates vary', 'تختلف المواعيد', true, 'Africa Blue Economy Week', 'أسبوع الاقتصاد الأزرق الأفريقي',
+			'A regional platform bringing together governments, researchers, businesses and development partners to explore opportunities in Africa’s blue economy.',
+			'منصة إقليمية تجمع الحكومات والباحثين وقطاع الأعمال وشركاء التنمية لاستكشاف فرص الاقتصاد الأزرق في أفريقيا.',
+			'Share research, promote partnerships and contribute to discussions on sustainable fisheries, investment and marine resource management.',
+			'مشاركة البحوث وتعزيز الشراكات والإسهام في النقاشات حول الصيد المستدام والاستثمار وإدارة الموارد البحرية.' ),
+	);
+}
+
+function ni_days_html( $variant = 'full' ) {
+	$ar    = ni_is_rtl();
+	$home  = ( 'home' === $variant );
+	$arrow = $ar ? '←' : '→';
+	$days  = ni_days_data();
+	$swash = '<svg class="ni-alm__swash" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15c48-9 96-12 150-8 44 3 86 7 162-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M40 19c60-5 130-6 210-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>';
+	$months = array(
+		array( 'June', 'يونيو', array( 1 ), '8' ),
+		array( 'July', 'يوليو', array( 2 ), '25' ),
+		array( 'August', 'أغسطس', array( 3 ), '1' ),
+		array( 'September', 'سبتمبر', array( 4, 5, 6 ), '' ),
+	);
+	ob_start();
+	?>
+	<section class="ni-alm<?php echo $home ? ' ni-alm--home' : ''; ?>" id="<?php echo $home ? 'days' : 'remarkable-days'; ?>" aria-labelledby="ni-alm-title-<?php echo esc_attr( $variant ); ?>">
+		<div class="ni-alm__in">
+			<header class="ni-alm__head">
+				<div class="ni-alm__titles">
+					<span class="ni-alm__eyebrow"><?php echo esc_html( ni_l( 'Our calendar of remarkable days', 'تقويمنا للأيام البارزة' ) ); ?></span>
+					<h2 class="ni-alm__title" id="ni-alm-title-<?php echo esc_attr( $variant ); ?>"><?php echo esc_html( ni_l( 'Key International and', 'أبرز الأيام الدولية' ) ); ?> <span class="ni-alm__hl"><?php echo esc_html( ni_l( 'Regional Days', 'والإقليمية' ) ); ?><?php echo $swash; // phpcs:ignore ?></span></h2>
+					<p class="ni-alm__sub"><?php echo esc_html( ni_l( 'for the Blue Economy and Coastal Sustainability', 'للاقتصاد الأزرق واستدامة السواحل' ) ); ?></p>
+				</div>
+				<p class="ni-alm__note"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M56 6C40 4 22 10 14 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 18l5 10 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><?php echo esc_html( ni_l( 'June to September is our ocean season. These are the days we mark, every year, with communities, students and partners.', 'من يونيو إلى سبتمبر موسمنا البحري. هذه هي الأيام التي نحييها كل عام مع المجتمعات والطلاب والشركاء.' ) ); ?></p>
+			</header>
+
+			<ol class="ni-alm__tide" aria-label="<?php echo esc_attr( ni_l( 'Months', 'الأشهر' ) ); ?>">
+				<?php foreach ( $months as $m ) : ?>
+					<li><span class="ni-alm__mon"><?php echo esc_html( $ar ? $m[1] : $m[0] ); ?></span><span class="ni-alm__pins"><?php foreach ( $m[2] as $n ) : ?><a href="#<?php echo $home ? 'hday' : 'day'; ?>-<?php echo (int) $n; ?>"><?php echo esc_html( sprintf( '%02d', $n ) ); ?></a><?php endforeach; ?></span></li>
+				<?php endforeach; ?>
+			</ol>
+
+			<ol class="ni-alm__grid">
+				<?php foreach ( $days as $i => $d ) : $n = $i + 1; ?>
+					<li class="ni-leaf" id="<?php echo $home ? 'hday' : 'day'; ?>-<?php echo (int) $n; ?>">
+						<div class="ni-leaf__top"><span class="ni-leaf__ring" aria-hidden="true"></span><span class="ni-leaf__ring" aria-hidden="true"></span><span class="ni-leaf__mon"><?php echo esc_html( $ar ? $d[2] : $d[1] ); ?></span><span class="ni-leaf__no"><?php echo esc_html( sprintf( '%02d', $n ) ); ?></span></div>
+						<div class="ni-leaf__day<?php echo $d[5] ? ' is-text' : ''; ?>"><?php echo esc_html( $ar ? $d[4] : $d[3] ); ?></div>
+						<figure class="ni-leaf__photo"><img src="<?php echo esc_url( ni_asset( 'img/coast/' . $d[0] . '.webp' ) ); ?>" alt="" loading="lazy" width="600" height="400"></figure>
+						<h3><?php echo esc_html( $ar ? $d[7] : $d[6] ); ?></h3>
+						<p><?php echo esc_html( $ar ? $d[9] : $d[8] ); ?></p>
+						<?php if ( ! $home ) : ?>
+							<p class="ni-leaf__role"><span><?php echo esc_html( ni_l( 'What NIKON does', 'ما يقوم به نيكون' ) ); ?></span><?php echo esc_html( $ar ? $d[11] : $d[10] ); ?></p>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+
+			<footer class="ni-alm__foot">
+				<p class="ni-alm__motto"><?php echo esc_html( ni_l( 'Healthy Oceans. Prosperous Communities. A Sustainable Somalia.', 'محيطات سليمة. مجتمعات مزدهرة. صومال مستدام.' ) ); ?></p>
+				<?php if ( $home ) : ?>
+					<a class="ni-alm__more" href="<?php echo esc_url( ni_url( 'newsItems' ) ); ?>#remarkable-days"><?php echo esc_html( ni_l( 'See the full calendar', 'اطّلع على التقويم كاملًا' ) ); ?> <span aria-hidden="true"><?php echo esc_html( $arrow ); ?></span></a>
+				<?php else : ?>
+					<p class="ni-alm__sign"><img src="<?php echo esc_url( ni_asset( 'img/nikon-mark.svg' ) ); ?>" alt="" width="34" height="39"><span><b><?php echo esc_html( ni_l( 'NIKON Institute', 'معهد نيكون' ) ); ?></b><?php echo esc_html( ni_l( 'Knowledge for a Sustainable Future', 'المعرفة من أجل مستقبل مستدام' ) ); ?></span></p>
+				<?php endif; ?>
+			</footer>
+		</div>
+	</section>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'ni_days', function () {
+	return ni_days_html( 'full' );
+} );
